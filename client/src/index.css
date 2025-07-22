@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(43, 74%, 95%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(32, 95%, 44%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(30, 69%, 40%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(43, 74%, 88%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(32, 95%, 44%);
+  --radius: 0.5rem;
+  
+  /* Country theme colors */
+  --country-orange: hsl(32, 95%, 44%);
+  --country-orange-light: hsl(45, 93%, 47%);
+  --country-brown: hsl(30, 69%, 40%);
+  --country-brown-dark: hsl(30, 76%, 25%);
+  --country-cream: hsl(43, 74%, 95%);
+  --country-tan: hsl(43, 74%, 88%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(32, 95%, 44%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&display=swap');
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-marker {
+    font-family: 'Permanent Marker', cursive;
+  }
+  
+  .text-country-orange {
+    color: var(--country-orange);
+  }
+  
+  .text-country-orange-light {
+    color: var(--country-orange-light);
+  }
+  
+  .text-country-brown {
+    color: var(--country-brown);
+  }
+  
+  .text-country-brown-dark {
+    color: var(--country-brown-dark);
+  }
+  
+  .text-country-cream {
+    color: var(--country-cream);
+  }
+  
+  .text-country-tan {
+    color: var(--country-tan);
+  }
+  
+  .bg-country-orange {
+    background-color: var(--country-orange);
+  }
+  
+  .bg-country-orange-light {
+    background-color: var(--country-orange-light);
+  }
+  
+  .bg-country-brown {
+    background-color: var(--country-brown);
+  }
+  
+  .bg-country-brown-dark {
+    background-color: var(--country-brown-dark);
+  }
+  
+  .bg-country-cream {
+    background-color: var(--country-cream);
+  }
+  
+  .bg-country-tan {
+    background-color: var(--country-tan);
+  }
+  
+  .hover\:bg-country-orange:hover {
+    background-color: var(--country-orange);
+  }
+  
+  .hover\:bg-country-orange-light:hover {
+    background-color: var(--country-orange-light);
+  }
+  
+  .hover\:bg-country-brown:hover {
+    background-color: var(--country-brown);
+  }
+  
+  .hover\:bg-country-brown-dark:hover {
+    background-color: var(--country-brown-dark);
+  }
+  
+  .hover\:text-country-orange:hover {
+    color: var(--country-orange);
+  }
+  
+  .hover\:text-country-orange-light:hover {
+    color: var(--country-orange-light);
+  }
+  
+  .hover\:text-country-brown:hover {
+    color: var(--country-brown);
+  }
+  
+  .border-country-orange {
+    border-color: var(--country-orange);
+  }
+  
+  .border-country-brown {
+    border-color: var(--country-brown);
+  }
+  
+  .wood-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 53, 15, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px, 10px 10px;
+  }
+}
