@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jake Rivers - Country Rap Artist</title>
+    <meta name="description" content="Official website of Jake Rivers, country rap artist. New music, tour dates, merchandise, and fan interactions.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-country-cream">
+    <!-- Header -->
+    <header class="bg-country-brown-dark text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <a href="#" onclick="showPage('home')" class="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+                    <i data-lucide="guitar" class="text-country-orange-light text-2xl"></i>
+                    <h1 class="text-2xl font-serif font-bold">Jake Rivers</h1>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" onclick="showPage('home')" class="nav-link hover:text-country-orange-light transition-colors">Home</a>
+                    <a href="#" onclick="showPage('about')" class="nav-link hover:text-country-orange-light transition-colors">About</a>
+                    <a href="#" onclick="showPage('music')" class="nav-link hover:text-country-orange-light transition-colors">Music</a>
+                    <a href="#" onclick="showPage('videos')" class="nav-link hover:text-country-orange-light transition-colors">Videos</a>
+                    <a href="#" onclick="showPage('tour')" class="nav-link hover:text-country-orange-light transition-colors">Tour</a>
+                    <a href="#" onclick="showPage('merch')" class="nav-link hover:text-country-orange-light transition-colors">Merch</a>
+                    <a href="#" onclick="showPage('blog')" class="nav-link hover:text-country-orange-light transition-colors">Fan Blog</a>
+                    <a href="#" onclick="showPage('booking')" class="nav-link hover:text-country-orange-light transition-colors">Booking</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:bg-country-brown p-2 rounded">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-country-brown-dark border-t border-country-brown">
+            <nav class="flex flex-col space-y-2 px-4 py-4">
+                <a href="#" onclick="showPage('home')" class="nav-link hover:text-country-orange-light transition-colors py-2">Home</a>
+                <a href="#" onclick="showPage('about')" class="nav-link hover:text-country-orange-light transition-colors py-2">About</a>
+                <a href="#" onclick="showPage('music')" class="nav-link hover:text-country-orange-light transition-colors py-2">Music</a>
+                <a href="#" onclick="showPage('videos')" class="nav-link hover:text-country-orange-light transition-colors py-2">Videos</a>
+                <a href="#" onclick="showPage('tour')" class="nav-link hover:text-country-orange-light transition-colors py-2">Tour</a>
+                <a href="#" onclick="showPage('merch')" class="nav-link hover:text-country-orange-light transition-colors py-2">Merch</a>
+                <a href="#" onclick="showPage('blog')" class="nav-link hover:text-country-orange-light transition-colors py-2">Fan Blog</a>
+                <a href="#" onclick="showPage('booking')" class="nav-link hover:text-country-orange-light transition-colors py-2">Booking</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Content will be loaded here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-country-brown-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="guitar" class="text-country-orange-light text-2xl"></i>
+                        <h3 class="text-2xl font-serif font-bold">Jake Rivers</h3>
+                    </div>
+                    <p class="text-country-tan mb-4">
+                        Country rap artist bringing authentic stories from the heartland with modern beats.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="text-country-tan hover:text-country-orange-light hover:bg-country-brown p-2 rounded">
+                            <i data-lucide="facebook" class="h-5 w-5"></i>
+                        </button>
+                        <button class="text-country-tan hover:text-country-orange-light hover:bg-country-brown p-2 rounded">
+                            <i data-lucide="instagram" class="h-5 w-5"></i>
+                        </button>
+                        <button class="text-country-tan hover:text-country-orange-light hover:bg-country-brown p-2 rounded">
+                            <i data-lucide="twitter" class="h-5 w-5"></i>
+                        </button>
+                        <button class="text-country-tan hover:text-country-orange-light hover:bg-country-brown p-2 rounded">
+                            <i data-lucide="youtube" class="h-5 w-5"></i>
+                        </button>
+                        <button class="text-country-tan hover:text-country-orange-light hover:bg-country-brown p-2 rounded">
+                            <i data-lucide="music" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('about')" class="text-country-tan hover:text-country-orange-light transition-colors">About</a></li>
+                        <li><a href="#" onclick="showPage('music')" class="text-country-tan hover:text-country-orange-light transition-colors">Music</a></li>
+                        <li><a href="#" onclick="showPage('tour')" class="text-country-tan hover:text-country-orange-light transition-colors">Tour Dates</a></li>
+                        <li><a href="#" onclick="showPage('merch')" class="text-country-tan hover:text-country-orange-light transition-colors">Merchandise</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('blog')" class="text-country-tan hover:text-country-orange-light transition-colors">Fan Messages</a></li>
+                        <li><a href="#" onclick="showPage('booking')" class="text-country-tan hover:text-country-orange-light transition-colors">Booking</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Latest Release</h4>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img 
+                            src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" 
+                            alt="Latest album" 
+                            class="w-12 h-12 rounded object-cover"
+                        />
+                        <div>
+                            <h5 class="font-semibold">Country Roads & City Beats</h5>
+                            <p class="text-country-tan text-sm">Available Now</p>
+                        </div>
+                    </div>
+                    <button class="bg-country-orange hover:bg-country-orange-light text-white font-semibold text-sm px-4 py-2 rounded flex items-center">
+                        <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                        Listen Now
+                    </button>
+                </div>
+            </div>
+            
+            <div class="border-t border-country-brown pt-8 text-center">
+                <p class="text-country-tan">
+                    &copy; 2024 Jake Rivers. All rights reserved. | Website by Nashville Digital
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <!-- JavaScript -->
+    <script src="scripts.js"></script>
+</body>
+</html>

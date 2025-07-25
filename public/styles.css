@@ -1,0 +1,279 @@
+/* Custom CSS Variables */
+:root {
+  --background: hsl(43, 74%, 95%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(32, 95%, 44%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(30, 69%, 40%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(43, 74%, 88%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(32, 95%, 44%);
+  --radius: 0.5rem;
+  
+  /* Country theme colors */
+  --country-orange: hsl(32, 95%, 44%);
+  --country-orange-light: hsl(45, 93%, 47%);
+  --country-brown: hsl(30, 69%, 40%);
+  --country-brown-dark: hsl(30, 76%, 25%);
+  --country-cream: hsl(43, 74%, 95%);
+  --country-tan: hsl(43, 74%, 88%);
+}
+
+/* Custom Font Families */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-marker {
+  font-family: 'Permanent Marker', cursive;
+}
+
+/* Country Theme Colors */
+.text-country-orange {
+  color: var(--country-orange);
+}
+
+.text-country-orange-light {
+  color: var(--country-orange-light);
+}
+
+.text-country-brown {
+  color: var(--country-brown);
+}
+
+.text-country-brown-dark {
+  color: var(--country-brown-dark);
+}
+
+.text-country-cream {
+  color: var(--country-cream);
+}
+
+.text-country-tan {
+  color: var(--country-tan);
+}
+
+.bg-country-orange {
+  background-color: var(--country-orange);
+}
+
+.bg-country-orange-light {
+  background-color: var(--country-orange-light);
+}
+
+.bg-country-brown {
+  background-color: var(--country-brown);
+}
+
+.bg-country-brown-dark {
+  background-color: var(--country-brown-dark);
+}
+
+.bg-country-cream {
+  background-color: var(--country-cream);
+}
+
+.bg-country-tan {
+  background-color: var(--country-tan);
+}
+
+.hover\:bg-country-orange:hover {
+  background-color: var(--country-orange);
+}
+
+.hover\:bg-country-orange-light:hover {
+  background-color: var(--country-orange-light);
+}
+
+.hover\:bg-country-brown:hover {
+  background-color: var(--country-brown);
+}
+
+.hover\:bg-country-brown-dark:hover {
+  background-color: var(--country-brown-dark);
+}
+
+.hover\:text-country-orange:hover {
+  color: var(--country-orange);
+}
+
+.hover\:text-country-orange-light:hover {
+  color: var(--country-orange-light);
+}
+
+.hover\:text-country-brown:hover {
+  color: var(--country-brown);
+}
+
+.border-country-orange {
+  border-color: var(--country-orange);
+}
+
+.border-country-brown {
+  border-color: var(--country-brown);
+}
+
+/* Wood Pattern */
+.wood-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 53, 15, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 10px 10px;
+}
+
+/* Custom Styles */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid var(--border);
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background-color: var(--country-orange);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--country-orange-light);
+}
+
+.btn-secondary {
+  background-color: var(--country-brown);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: var(--country-brown-dark);
+}
+
+.input {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: white;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--country-orange);
+}
+
+.textarea {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: white;
+  width: 100%;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--country-orange);
+}
+
+.nav-link.active {
+  color: var(--country-orange-light);
+}
+
+/* Page transitions */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Toast styles */
+.toast {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding: 1rem;
+  min-width: 300px;
+  border-left: 4px solid var(--country-orange);
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast.error {
+  border-left-color: var(--destructive);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Music player styles */
+.music-player {
+  background: var(--country-brown);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.3);
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--country-orange);
+  height: 100%;
+  transition: width 0.1s;
+}
+
+/* Responsive design helpers */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
