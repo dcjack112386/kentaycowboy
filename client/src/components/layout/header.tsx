@@ -11,6 +11,7 @@ const navigation = [
   { name: "About", href: "/about" },
   { name: "Music", href: "/music" },
   { name: "Videos", href: "/videos" },
+  { name: "Gallery", href: "/gallery" },
   { name: "Tour", href: "/tour" },
   { name: "Merch", href: "/merch" },
   { name: "Fan Blog", href: "/blog" },

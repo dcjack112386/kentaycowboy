@@ -11,6 +11,7 @@ import Home from "@/pages/home";
 import About from "@/pages/about";
 import Music from "@/pages/music";
 import Videos from "@/pages/videos";
+import Gallery from "@/pages/gallery";
 import Tour from "@/pages/tour";
 import Merch from "@/pages/merch";
 import Blog from "@/pages/blog";
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/music" component={Music} />
         <Route path="/videos" component={Videos} />
+        <Route path="/gallery" component={Gallery} />
         <Route path="/tour" component={Tour} />
         <Route path="/merch" component={Merch} />
         <Route path="/checkout" component={Checkout} />

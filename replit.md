@@ -10,6 +10,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**January 2025**: Photo gallery page with lightbox functionality
+- Created dedicated gallery page with responsive grid layout
+- Implemented lightbox modal with navigation controls
+- Added 6 authentic artist photos with captions
+- Integrated smooth transitions and hover effects
+- Added gallery to main navigation menu
+
 **January 2025**: Complete e-commerce system with shopping cart and Stripe checkout
 - Implemented shopping cart with React context state management
 - Added cart drawer component to header with item count badge
