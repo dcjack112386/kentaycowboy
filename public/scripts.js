@@ -12,7 +12,7 @@ let musicPlayer = {
         {
             id: 1,
             title: "Dirt Road Dreams",
-            artist: "Jake Rivers",
+            artist: "Kentay Cowboy",
             duration: "3:45",
             cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100"
         }
@@ -251,7 +251,7 @@ function submitFanMessage() {
     };
     
     fanMessages.unshift(newMessage);
-    showToast('Message sent! Thank you for reaching out. Jake loves hearing from fans!');
+    showToast('Message sent! Thank you for reaching out. Kentay loves hearing from fans!');
     
     // Clear form
     document.getElementById('fan-message-form').reset();
@@ -267,7 +267,7 @@ function renderFanMessages() {
     if (fanMessages.length === 0) {
         container.innerHTML = `
             <div class="text-center py-8">
-                <p class="text-gray-600">No messages yet. Be the first to write to Jake!</p>
+                <p class="text-gray-600">No messages yet. Be the first to write to Kentay!</p>
             </div>
         `;
         return;
@@ -392,7 +392,7 @@ function getHomePage() {
             <div class="absolute inset-0 bg-black bg-opacity-50"></div>
             
             <div class="relative z-10 text-center px-4">
-                <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Jake Rivers</h1>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Kentay Cowboy</h1>
                 <p class="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
                     Country Rap • Authentic Sound • Southern Soul
                 </p>
@@ -465,7 +465,7 @@ function getHomePage() {
             <div class="container mx-auto px-4 text-center">
                 <h2 class="text-4xl font-serif text-white mb-6">Stay Connected</h2>
                 <p class="text-country-tan text-lg mb-8 max-w-2xl mx-auto">
-                    Be the first to know about new music, tour dates, and exclusive content. Join the Jake Rivers family!
+                    Be the first to know about new music, tour dates, and exclusive content. Join the Kentay Cowboy family!
                 </p>
                 <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-4" onsubmit="event.preventDefault(); subscribeNewsletter(this.email.value);">
                     <input 
@@ -490,23 +490,23 @@ function getAboutPage() {
         <div class="py-16 bg-white">
             <div class="container mx-auto px-4">
                 <div class="max-w-4xl mx-auto">
-                    <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">About Jake Rivers</h1>
+                    <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">About Kentay Cowboy</h1>
                     
                     <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
                         <div>
                             <img 
                                 src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000" 
-                                alt="Jake Rivers with guitar" 
+                                alt="Kentay Cowboy with guitar" 
                                 class="rounded-lg shadow-xl w-full"
                             />
                         </div>
                         <div>
                             <h2 class="text-3xl font-serif mb-6 text-country-brown-dark">From Small Town to Big Dreams</h2>
                             <p class="text-gray-700 text-lg leading-relaxed mb-6">
-                                Born and raised in the heart of Tennessee, Jake Rivers brings an authentic blend of country soul and modern rap energy to the music scene. Growing up on a farm outside Nashville, Jake's music tells the stories of rural America with a contemporary twist that resonates with audiences everywhere.
+                                Born and raised in the heart of Tennessee, Kentay Cowboy brings an authentic blend of country soul and modern rap energy to the music scene. Growing up on a farm outside Nashville, Kentay's music tells the stories of rural America with a contemporary twist that resonates with audiences everywhere.
                             </p>
                             <p class="text-gray-700 text-lg leading-relaxed mb-6">
-                                With influences ranging from Johnny Cash to Eminem, Jake creates a unique sound that bridges generations and genres. His debut album "Backroads & Beats" topped the country rap charts and established him as a rising star in the music industry.
+                                With influences ranging from Johnny Cash to Eminem, Kentay creates a unique sound that bridges generations and genres. His debut album "Backroads & Beats" topped the country rap charts and established him as a rising star in the music industry.
                             </p>
                             <div class="flex flex-wrap gap-4">
                                 <span class="bg-country-orange text-white px-4 py-2 text-sm font-semibold rounded">Country Rap</span>
@@ -621,7 +621,7 @@ function getMusicPage() {
                             />
                             <div class="flex-1">
                                 <h4 class="font-semibold">Dirt Road Dreams</h4>
-                                <p class="text-country-tan">Jake Rivers</p>
+                                <p class="text-country-tan">Kentay Cowboy</p>
                             </div>
                         </div>
                         <div class="space-y-4">
@@ -717,7 +717,7 @@ function getVideosPage() {
                         </div>
                         <div class="p-6 bg-country-brown text-white">
                             <h2 class="text-2xl font-serif mb-2">Dirt Road Dreams (Official Music Video)</h2>
-                            <p class="text-country-tan">The official music video for Jake's latest hit single, filmed on location at his family farm in Tennessee.</p>
+                            <p class="text-country-tan">The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.</p>
                         </div>
                     </div>
                 </div>
@@ -851,7 +851,7 @@ function getTourPage() {
                     <div class="card bg-country-brown text-white p-8">
                         <h2 class="text-3xl font-serif mb-4">Summer 2024 Tour</h2>
                         <p class="text-country-tan text-lg mb-6">
-                            Join Jake Rivers on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
+                            Join Kentay Cowboy on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
                         </p>
                         <button class="btn btn-primary">Get VIP Packages</button>
                     </div>
@@ -992,7 +992,7 @@ function getBlogPage() {
                 
                 <div class="max-w-2xl mx-auto mb-16">
                     <div class="card p-8">
-                        <h2 class="text-2xl font-serif mb-6 text-country-brown-dark">Write to Jake</h2>
+                        <h2 class="text-2xl font-serif mb-6 text-country-brown-dark">Write to Kentay</h2>
                         <form id="fan-message-form" class="space-y-4">
                             <div>
                                 <label for="fan-name" class="block text-sm font-semibold mb-2 text-country-brown-dark">Your Name *</label>
@@ -1029,14 +1029,14 @@ function getBookingPage() {
     return `
         <div class="py-16 bg-white">
             <div class="container mx-auto px-4">
-                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Jake Rivers</h1>
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Kentay Cowboy</h1>
                 
                 <div class="max-w-4xl mx-auto mb-16">
                     <div class="grid md:grid-cols-2 gap-12">
                         <div>
                             <h2 class="text-3xl font-serif mb-6 text-country-brown-dark">Performance Bookings</h2>
                             <p class="text-gray-700 text-lg leading-relaxed mb-6">
-                                Book Jake Rivers for your next event! Whether it's a festival, private party, corporate event, or venue show, Jake brings high-energy country rap performances that audiences love.
+                                Book Kentay Cowboy for your next event! Whether it's a festival, private party, corporate event, or venue show, Kentay brings high-energy country rap performances that audiences love.
                             </p>
                             <div class="space-y-4">
                                 <div class="flex items-center space-x-3">
@@ -1052,7 +1052,7 @@ function getBookingPage() {
                         <div>
                             <img 
                                 src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                                alt="Jake Rivers performing live" 
+                                alt="Kentay Cowboy performing live" 
                                 class="rounded-lg shadow-xl w-full"
                             />
                         </div>

@@ -1,6 +1,6 @@
-# Jake Rivers Artist Website - HTML/JavaScript Version
+# Kentay Cowboy Artist Website - HTML/JavaScript Version
 
-A pure HTML/JavaScript version of the Jake Rivers country rap artist website with orange/brown styling, fan interactions, and booking capabilities.
+A pure HTML/JavaScript version of the Kentay Cowboy country rap artist website with orange/brown styling, fan interactions, and booking capabilities.
 
 ## Features
 

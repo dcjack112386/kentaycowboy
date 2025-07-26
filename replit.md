@@ -1,8 +1,8 @@
-# Jake Rivers Artist Website
+# Kentay Cowboy Artist Website
 
 ## Overview
 
-This is a full-stack artist website for Jake Rivers, a country rap artist. The application combines a React frontend with TypeScript, an Express backend, and PostgreSQL database using Drizzle ORM. The website features modern UI components, real-time data management, and artist-specific functionality like fan messaging, newsletter subscriptions, and booking requests.
+This is a full-stack artist website for Kentay Cowboy, a country rap artist. The application combines a React frontend with TypeScript, an Express backend, and PostgreSQL database using Drizzle ORM. The website features modern UI components, real-time data management, and artist-specific functionality like fan messaging, newsletter subscriptions, and booking requests.
 
 ## User Preferences
 
