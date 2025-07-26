@@ -22,7 +22,7 @@ function Router() {
   return (
     <div className="min-h-screen bg-country-cream">
       <Header />
-      <div className="pt-20 md:pt-28">
+      <div className="pt-32 md:pt-36">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
