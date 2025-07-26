@@ -83,7 +83,7 @@ export default function Booking() {
     onSuccess: () => {
       toast({
         title: "Booking request submitted!",
-        description: "Thank you for your interest. We'll get back to you within 48 hours.",
+        description: "Thank you for your interest. We'll contact you within 48 hours at kentaybooking07@gmail.com.",
       });
       form.reset();
       queryClient.invalidateQueries({ queryKey: ['/api/booking'] });
@@ -128,7 +128,7 @@ export default function Booking() {
                   ))}
                 </div>
                 <p className="text-country-tan">
-                  Available for bookings nationwide. Professional sound and lighting equipment included. Contact us for custom performance packages.
+                  Available for bookings nationwide. Professional sound and lighting equipment included. Contact us for custom performance packages at kentaybooking07@gmail.com.
                 </p>
               </CardContent>
             </div>
@@ -416,7 +416,7 @@ export default function Booking() {
                   <Mail className="w-8 h-8" />
                 </div>
                 <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Email</h4>
-                <p className="text-gray-600">booking@jakerivers.com</p>
+                <p className="text-gray-600">kentaybooking07@gmail.com</p>
               </div>
               <div>
                 <div className="bg-country-orange-light text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">

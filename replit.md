@@ -10,6 +10,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**January 2025**: Complete e-commerce system with shopping cart and Stripe checkout
+- Implemented shopping cart with React context state management
+- Added cart drawer component to header with item count badge
+- Created checkout page with Stripe payment integration
+- Added database schemas for products, orders, and order items
+- Configured Stripe payment processing with secure API keys
+- Updated booking email to kentaybooking07@gmail.com
+
 **January 2025**: Artist name updated from "Jake Rivers" to "Kentay Cowboy" throughout entire application
 - Updated all React/TypeScript components and pages
 - Updated HTML/JavaScript static version 
