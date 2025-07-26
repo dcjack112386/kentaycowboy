@@ -30,7 +30,7 @@ export default function Header() {
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-16 sm:h-20 md:h-24 w-auto transform scale-110"
+              className="h-20 sm:h-24 md:h-32 w-auto transform scale-125"
             />
           </Link>
           
