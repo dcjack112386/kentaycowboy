@@ -25,13 +25,14 @@ export default function Header() {
   return (
     <header className="bg-country-brown-dark text-white shadow-lg fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-3">
-          {/* Logo on the left */}
-          <Link href="/" className="hover:opacity-80 transition-opacity">
+        <div className="flex items-center justify-between py-3 relative">
+          {/* Logo on the left - extending down */}
+          <Link href="/" className="hover:opacity-80 transition-opacity relative z-10">
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-16 sm:h-20 md:h-24 w-auto"
+              className="h-20 sm:h-24 md:h-32 w-auto"
+              style={{ marginBottom: '-16px' }}
             />
           </Link>
           
