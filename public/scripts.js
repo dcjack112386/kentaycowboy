@@ -126,6 +126,11 @@ function showToast(message, type = 'success') {
     }, 3000);
 }
 
+// Video player function
+function openVideo(videoId) {
+    window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
+}
+
 // Load sample data
 function loadSampleData() {
     // Sample fan messages
@@ -726,6 +731,42 @@ function getVideosPage() {
                 <div class="max-w-6xl mx-auto">
                     <h2 class="text-3xl font-serif text-center mb-8 text-country-brown-dark">Music Videos & Performances</h2>
                     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="card overflow-hidden hover:shadow-xl transition-shadow group" onclick="openVideo('P2dVYeJ1gQY')">
+                            <div class="relative aspect-video">
+                                <img 
+                                    src="https://img.youtube.com/vi/P2dVYeJ1gQY/maxresdefault.jpg" 
+                                    alt="Music video thumbnail" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                    <button class="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i data-lucide="play" class="h-5 w-5 ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Kentay Cowboy - 2 F's (On the Porch Performance)</h3>
+                                <p class="text-gray-600 text-sm">Live Performance • New</p>
+                            </div>
+                        </div>
+                        <div class="card overflow-hidden hover:shadow-xl transition-shadow group" onclick="openVideo('xH4J1f3GxsY')">
+                            <div class="relative aspect-video">
+                                <img 
+                                    src="https://img.youtube.com/vi/xH4J1f3GxsY/maxresdefault.jpg" 
+                                    alt="Music video thumbnail" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                    <button class="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i data-lucide="play" class="h-5 w-5 ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Kentay Cowboy - Liquer Talks</h3>
+                                <p class="text-gray-600 text-sm">Music Video • New</p>
+                            </div>
+                        </div>
                         <div class="card overflow-hidden hover:shadow-xl transition-shadow group">
                             <div class="relative aspect-video">
                                 <img 
