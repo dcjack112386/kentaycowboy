@@ -87,7 +87,8 @@ export default function Home() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-fixed"
           style={{
-            backgroundImage: `url(${jumbotronBg})`
+            backgroundImage: `url(${jumbotronBg})`,
+            backgroundSize: '100% 100%'
           }}
         />
         <div className="absolute inset-0 bg-black bg-opacity-50" />

@@ -13,7 +13,7 @@ export default function Footer() {
               <img 
                 src={kentayLogo} 
                 alt="Kentay Cowboy Logo" 
-                className="h-10 sm:h-12 md:h-16 w-auto"
+                className="h-12 sm:h-16 md:h-20 w-auto"
               />
             </div>
             <p className="text-country-tan mb-4">
