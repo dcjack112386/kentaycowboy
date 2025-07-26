@@ -22,19 +22,21 @@ function Router() {
   return (
     <div className="min-h-screen bg-country-cream">
       <Header />
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/about" component={About} />
-        <Route path="/music" component={Music} />
-        <Route path="/videos" component={Videos} />
-        <Route path="/gallery" component={Gallery} />
-        <Route path="/tour" component={Tour} />
-        <Route path="/merch" component={Merch} />
-        <Route path="/checkout" component={Checkout} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/booking" component={Booking} />
-        <Route component={NotFound} />
-      </Switch>
+      <div className="pt-20 md:pt-24">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/about" component={About} />
+          <Route path="/music" component={Music} />
+          <Route path="/videos" component={Videos} />
+          <Route path="/gallery" component={Gallery} />
+          <Route path="/tour" component={Tour} />
+          <Route path="/merch" component={Merch} />
+          <Route path="/checkout" component={Checkout} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/booking" component={Booking} />
+          <Route component={NotFound} />
+        </Switch>
+      </div>
       <Footer />
     </div>
   );

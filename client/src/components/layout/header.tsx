@@ -23,14 +23,14 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="bg-country-brown-dark text-white shadow-lg sticky top-0 z-50">
+    <header className="bg-country-brown-dark text-white shadow-lg fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
-          <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+          <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity relative z-10">
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-10 sm:h-12 md:h-16 w-auto"
+              className="h-16 sm:h-20 md:h-24 w-auto transform scale-110"
             />
           </Link>
           
