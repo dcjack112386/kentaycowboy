@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, Guitar, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import kentayLogo from "@/assets/kentay-logo.png";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -24,8 +25,11 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
-            <Guitar className="text-country-orange-light text-2xl" />
-            <h1 className="text-2xl font-serif font-bold">Kentay Cowboy</h1>
+            <img 
+              src={kentayLogo} 
+              alt="Kentay Cowboy Logo" 
+              className="h-10 w-auto"
+            />
           </Link>
           
           {/* Desktop Navigation */}
@@ -53,8 +57,11 @@ export default function Header() {
             <SheetContent side="right" className="w-[300px] bg-country-brown-dark text-white border-country-brown">
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-3">
-                  <Guitar className="text-country-orange-light text-xl" />
-                  <h2 className="text-xl font-serif font-bold">Kentay Cowboy</h2>
+                  <img 
+                    src={kentayLogo} 
+                    alt="Kentay Cowboy Logo" 
+                    className="h-8 w-auto"
+                  />
                 </div>
                 <Button
                   variant="ghost"

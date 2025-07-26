@@ -1,6 +1,7 @@
 import { Link } from "wouter";
-import { Guitar, Facebook, Instagram, Twitter, Youtube, Music, Play } from "lucide-react";
+import { Facebook, Instagram, Twitter, Youtube, Music, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import kentayLogo from "@/assets/kentay-logo.png";
 
 export default function Footer() {
   return (
@@ -9,8 +10,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <Guitar className="text-country-orange-light text-2xl" />
-              <h3 className="text-2xl font-serif font-bold">Kentay Cowboy</h3>
+              <img 
+                src={kentayLogo} 
+                alt="Kentay Cowboy Logo" 
+                className="h-12 w-auto"
+              />
             </div>
             <p className="text-country-tan mb-4">
               Country rap artist bringing authentic stories from the heartland with modern beats.
