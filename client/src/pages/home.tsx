@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
+import jumbotronBg from "@/assets/jumbotron-bg.jpg";
 
 const newsItems = [
   {
@@ -86,7 +87,7 @@ export default function Home() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-fixed"
           style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200')"
+            backgroundImage: `url(${jumbotronBg})`
           }}
         />
         <div className="absolute inset-0 bg-black bg-opacity-50" />

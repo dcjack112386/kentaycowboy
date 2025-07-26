@@ -387,7 +387,7 @@ function getHomePage() {
         <section class="relative h-screen flex items-center justify-center text-white">
             <div 
                 class="absolute inset-0 bg-cover bg-center bg-fixed"
-                style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1200')"
+                style="background-image: url('jumbotron-bg.jpg')"
             ></div>
             <div class="absolute inset-0 bg-black bg-opacity-50"></div>
             
