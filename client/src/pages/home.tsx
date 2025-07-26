@@ -95,7 +95,7 @@ export default function Home() {
         <div className="relative z-10 text-center px-4">
           <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Kentay Cowboy</h1>
           <p className="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
-            Country Rap • Authentic Sound • Southern Soul
+            This Cowboy comes with a kick
           </p>
           <div className="space-x-4">
             <Button className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold">

@@ -394,7 +394,7 @@ function getHomePage() {
             <div class="relative z-10 text-center px-4">
                 <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Kentay Cowboy</h1>
                 <p class="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
-                    Country Rap • Authentic Sound • Southern Soul
+                    This Cowboy comes with a kick
                 </p>
                 <div class="space-x-4">
                     <button class="btn btn-primary px-8 py-3">
