@@ -2,6 +2,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock } from "lucide-react";
 
+import tour from "@assets/tour.jpg";
+
 const tourDates = [
   {
     id: 1,
@@ -65,7 +67,7 @@ export default function Tour() {
                 Join Kentay Cowboy on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
               </p>
               <img 
-                src="/attached_assets/IMG_0195_1753540778559.jpeg" 
+                src={tour} 
                 alt="Kentay Cowboy Tour" 
                 className="w-full max-w-md mx-auto rounded-lg mb-6"
               />
