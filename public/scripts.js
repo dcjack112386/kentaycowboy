@@ -708,7 +708,7 @@ function getVideosPage() {
                                 width="100%" 
                                 height="100%" 
                                 src="https://www.youtube.com/embed/_YwwuNvo5Ys"
-                                title="Dirt Road Dreams (Official Music Video)"
+                                title="Kentay Cowboy - Double Take"
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                                 allowfullscreen
@@ -716,7 +716,7 @@ function getVideosPage() {
                             ></iframe>
                         </div>
                         <div class="p-6 bg-country-brown text-white">
-                            <h2 class="text-2xl font-serif mb-2">Dirt Road Dreams (Official Music Video)</h2>
+                            <h2 class="text-2xl font-serif mb-2">Kentay Cowboy - Double Take</h2>
                             <p class="text-country-tan">The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.</p>
                         </div>
                     </div>
