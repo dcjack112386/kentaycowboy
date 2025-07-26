@@ -23,92 +23,83 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Logo Section - Overlapping */}
-      <div className="bg-white py-2 relative z-20">
-        <div className="container mx-auto px-4 flex justify-center">
+    <header className="bg-country-brown-dark text-white shadow-lg fixed top-0 left-0 right-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between py-3">
+          {/* Logo on the left */}
           <Link href="/" className="hover:opacity-80 transition-opacity">
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-20 sm:h-24 md:h-28 w-auto relative z-30"
-              style={{ marginBottom: '-12px' }}
+              className="h-16 sm:h-20 md:h-24 w-auto"
             />
           </Link>
-        </div>
-      </div>
-      
-      {/* Navigation Bar - Behind/below logo */}
-      <header className="bg-country-brown-dark text-white shadow-lg relative z-10">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-3 pt-4">
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex space-x-8 mx-auto">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`hover:text-country-orange-light transition-colors ${
-                    location === item.href ? "text-country-orange-light" : ""
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-            
-            {/* Cart - positioned on the right */}
-            <div className="md:absolute md:right-4">
-              <CartDrawer />
-            </div>
+          
+          {/* Desktop Navigation - centered */}
+          <nav className="hidden md:flex space-x-8 flex-1 justify-center">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`hover:text-country-orange-light transition-colors ${
+                  location === item.href ? "text-country-orange-light" : ""
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+          
+          {/* Cart on the right */}
+          <div className="flex items-center">
+            <CartDrawer />
+          </div>
 
-            {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center space-x-2">
-              <CartDrawer />
-              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-country-brown">
-                    <Menu className="h-6 w-6" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-[300px] bg-country-brown-dark text-white border-country-brown">
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="flex items-center space-x-3">
-                      <img 
-                        src={kentayLogo} 
-                        alt="Kentay Cowboy Logo" 
-                        className="h-8 sm:h-10 w-auto"
-                      />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-white hover:bg-country-brown"
-                    >
-                      <X className="h-5 w-5" />
-                    </Button>
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center space-x-2">
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-country-brown">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] bg-country-brown-dark text-white border-country-brown">
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center space-x-3">
+                    <img 
+                      src={kentayLogo} 
+                      alt="Kentay Cowboy Logo" 
+                      className="h-8 sm:h-10 w-auto"
+                    />
                   </div>
-                  <nav className="flex flex-col space-y-4">
-                    {navigation.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`text-lg hover:text-country-orange-light transition-colors ${
-                          location === item.href ? "text-country-orange-light" : ""
-                        }`}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </nav>
-                </SheetContent>
-              </Sheet>
-            </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-white hover:bg-country-brown"
+                  >
+                    <X className="h-5 w-5" />
+                  </Button>
+                </div>
+                <nav className="flex flex-col space-y-4">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-lg hover:text-country-orange-light transition-colors ${
+                        location === item.href ? "text-country-orange-light" : ""
+                      }`}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }
