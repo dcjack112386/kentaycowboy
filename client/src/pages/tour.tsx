@@ -64,6 +64,11 @@ export default function Tour() {
               <p className="text-country-tan text-lg mb-6">
                 Join Kentay Cowboy on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
               </p>
+              <img 
+                src="/attached_assets/IMG_0195_1753540778559.jpeg" 
+                alt="Kentay Cowboy Tour" 
+                className="w-full max-w-md mx-auto rounded-lg mb-6"
+              />
               <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
                 Get VIP Packages
               </Button>
