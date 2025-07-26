@@ -24,23 +24,24 @@ export default function Header() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50">
-      {/* Logo Section - On top */}
-      <div className="bg-white border-b border-country-brown-light py-2">
+      {/* Logo Section - Overlapping */}
+      <div className="bg-white py-2 relative z-20">
         <div className="container mx-auto px-4 flex justify-center">
           <Link href="/" className="hover:opacity-80 transition-opacity">
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-16 sm:h-20 md:h-24 w-auto"
+              className="h-20 sm:h-24 md:h-28 w-auto relative z-30"
+              style={{ marginBottom: '-12px' }}
             />
           </Link>
         </div>
       </div>
       
-      {/* Navigation Bar - Below logo */}
-      <header className="bg-country-brown-dark text-white shadow-lg">
+      {/* Navigation Bar - Behind/below logo */}
+      <header className="bg-country-brown-dark text-white shadow-lg relative z-10">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-2">
+          <div className="flex items-center justify-between py-3 pt-4">
             {/* Desktop Navigation */}
             <nav className="hidden md:flex space-x-8 mx-auto">
               {navigation.map((item) => (
