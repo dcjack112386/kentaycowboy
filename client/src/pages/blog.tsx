@@ -37,7 +37,7 @@ export default function Blog() {
     onSuccess: () => {
       toast({
         title: "Message sent!",
-        description: "Thank you for reaching out. Jake loves hearing from fans!",
+        description: "Thank you for reaching out. Kentay loves hearing from fans!",
       });
       form.reset();
       queryClient.invalidateQueries({ queryKey: ['/api/fan-messages'] });
@@ -90,7 +90,7 @@ export default function Blog() {
         <div className="max-w-2xl mx-auto mb-16">
           <Card className="shadow-lg">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-serif mb-6 text-country-brown-dark text-center">Write a Message to Jake</h2>
+              <h2 className="text-2xl font-serif mb-6 text-country-brown-dark text-center">Write a Message to Kentay</h2>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
@@ -161,7 +161,7 @@ export default function Blog() {
             </div>
           ) : messages.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-gray-600">No messages yet. Be the first to write to Jake!</p>
+              <p className="text-gray-600">No messages yet. Be the first to write to Kentay!</p>
             </div>
           ) : (
             <div className="space-y-6">

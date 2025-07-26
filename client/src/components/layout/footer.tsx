@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-3 mb-4">
               <Guitar className="text-country-orange-light text-2xl" />
-              <h3 className="text-2xl font-serif font-bold">Jake Rivers</h3>
+              <h3 className="text-2xl font-serif font-bold">Kentay Cowboy</h3>
             </div>
             <p className="text-country-tan mb-4">
               Country rap artist bringing authentic stories from the heartland with modern beats.
@@ -76,7 +76,7 @@ export default function Footer() {
         
         <div className="border-t border-country-brown pt-8 text-center">
           <p className="text-country-tan">
-            &copy; 2024 Jake Rivers. All rights reserved. | Website by Nashville Digital
+            &copy; 2024 Kentay Cowboy. All rights reserved. | Website by Nashville Digital
           </p>
         </div>
       </div>

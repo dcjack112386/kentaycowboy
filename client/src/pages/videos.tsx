@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const featuredVideo = {
   title: "Dirt Road Dreams (Official Music Video)",
-  description: "The official music video for Jake's latest hit single, filmed on location at his family farm in Tennessee.",
+  description: "The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.",
   thumbnail: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=675"
 };
 

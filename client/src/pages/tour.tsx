@@ -62,7 +62,7 @@ export default function Tour() {
             <CardContent className="p-0">
               <h2 className="text-3xl font-serif mb-4">Summer 2024 Tour</h2>
               <p className="text-country-tan text-lg mb-6">
-                Join Jake Rivers on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
+                Join Kentay Cowboy on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
               </p>
               <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
                 Get VIP Packages

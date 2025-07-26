@@ -25,7 +25,7 @@ export default function Header() {
         <div className="flex items-center justify-between py-4">
           <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
             <Guitar className="text-country-orange-light text-2xl" />
-            <h1 className="text-2xl font-serif font-bold">Jake Rivers</h1>
+            <h1 className="text-2xl font-serif font-bold">Kentay Cowboy</h1>
           </Link>
           
           {/* Desktop Navigation */}
@@ -54,7 +54,7 @@ export default function Header() {
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-3">
                   <Guitar className="text-country-orange-light text-xl" />
-                  <h2 className="text-xl font-serif font-bold">Jake Rivers</h2>
+                  <h2 className="text-xl font-serif font-bold">Kentay Cowboy</h2>
                 </div>
                 <Button
                   variant="ghost"

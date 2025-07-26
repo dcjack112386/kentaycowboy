@@ -46,7 +46,7 @@ export default function Home() {
     onSuccess: () => {
       toast({
         title: "Success!",
-        description: "You've been added to our mailing list. Welcome to the Jake Rivers family!",
+        description: "You've been added to our mailing list. Welcome to the Kentay Cowboy family!",
       });
       setEmail("");
       queryClient.invalidateQueries({ queryKey: ['/api/newsletter'] });
@@ -92,7 +92,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black bg-opacity-50" />
         
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Jake Rivers</h1>
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Kentay Cowboy</h1>
           <p className="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
             Country Rap • Authentic Sound • Southern Soul
           </p>
@@ -142,7 +142,7 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl font-serif text-white mb-6">Stay Connected</h2>
           <p className="text-country-tan text-lg mb-8 max-w-2xl mx-auto">
-            Be the first to know about new music, tour dates, and exclusive content. Join the Jake Rivers family!
+            Be the first to know about new music, tour dates, and exclusive content. Join the Kentay Cowboy family!
           </p>
           <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
             <Input 

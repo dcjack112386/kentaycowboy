@@ -42,7 +42,7 @@ const playerTracks = [
   {
     id: 1,
     title: "Dirt Road Dreams",
-    artist: "Jake Rivers",
+    artist: "Kentay Cowboy",
     duration: "3:45",
     cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100"
   }

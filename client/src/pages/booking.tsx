@@ -104,7 +104,7 @@ export default function Booking() {
   return (
     <main className="py-16 bg-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Jake Rivers</h1>
+        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Kentay Cowboy</h1>
         
         {/* Booking Hero */}
         <div className="max-w-4xl mx-auto mb-16">

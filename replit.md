@@ -8,6 +8,15 @@ This is a full-stack artist website for Kentay Cowboy, a country rap artist. The
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+**January 2025**: Artist name updated from "Jake Rivers" to "Kentay Cowboy" throughout entire application
+- Updated all React/TypeScript components and pages
+- Updated HTML/JavaScript static version 
+- Updated headers, footers, navigation, and page content
+- Updated form messages and success notifications
+- Updated SEO metadata and page titles
+
 ## System Architecture
 
 The application follows a monolithic full-stack architecture with clear separation between frontend and backend concerns:
