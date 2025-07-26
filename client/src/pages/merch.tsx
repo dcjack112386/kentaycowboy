@@ -3,6 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShoppingCart } from "lucide-react";
+import { useCart } from "@/lib/cart-context";
+import { useToast } from "@/hooks/use-toast";
 
 const featuredProduct = {
   title: "Limited Edition Tour T-Shirt",
@@ -66,6 +68,33 @@ const colors = [
 export default function Merch() {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState("black");
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (product: any, size?: string, color?: string) => {
+    if (product.id === 0 && !size) { // Featured product requires size
+      toast({
+        title: "Please select a size",
+        description: "Size selection is required for this item.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    addItem({
+      id: product.id || Date.now(), // Use timestamp for featured product
+      name: product.title || product.name,
+      price: product.price,
+      image: product.image,
+      size,
+      color,
+    });
+
+    toast({
+      title: "Added to cart!",
+      description: `${product.title || product.name} has been added to your cart.`,
+    });
+  };
 
   return (
     <main className="py-16 bg-white">
@@ -126,7 +155,15 @@ export default function Merch() {
                     </div>
                   </div>
                 </div>
-                <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold w-full">
+                <Button 
+                  className="bg-country-orange hover:bg-country-orange-light text-white font-semibold w-full"
+                  onClick={() => handleAddToCart({
+                    id: 0,
+                    title: "Kentay Cowboy - Signature Tee",
+                    price: 29.99,
+                    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&h=300"
+                  }, selectedSize, selectedColor)}
+                >
                   <ShoppingCart className="w-4 h-4 mr-2" />
                   Add to Cart
                 </Button>
@@ -150,7 +187,10 @@ export default function Merch() {
                   <p className="text-gray-600 mb-4">{product.description}</p>
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-bold text-country-orange">${product.price}</span>
-                    <Button className="bg-country-brown hover:bg-country-brown-dark text-white font-semibold">
+                    <Button 
+                      className="bg-country-brown hover:bg-country-brown-dark text-white font-semibold"
+                      onClick={() => handleAddToCart(product)}
+                    >
                       Add to Cart
                     </Button>
                   </div>
