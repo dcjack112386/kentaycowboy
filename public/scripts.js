@@ -704,16 +704,16 @@ function getVideosPage() {
                 <div class="max-w-4xl mx-auto mb-16">
                     <div class="card overflow-hidden shadow-xl">
                         <div class="relative aspect-video bg-black">
-                            <img 
-                                src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=675" 
-                                alt="Featured music video" 
-                                class="w-full h-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center group hover:bg-opacity-20 transition-all cursor-pointer">
-                                <button class="bg-country-orange hover:bg-country-orange-light w-20 h-20 rounded-full group-hover:scale-110 transition-transform flex items-center justify-center">
-                                    <i data-lucide="play" class="h-8 w-8 ml-1"></i>
-                                </button>
-                            </div>
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.youtube.com/embed/_YwwuNvo5Ys"
+                                title="Dirt Road Dreams (Official Music Video)"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen
+                                class="w-full h-full"
+                            ></iframe>
                         </div>
                         <div class="p-6 bg-country-brown text-white">
                             <h2 class="text-2xl font-serif mb-2">Dirt Road Dreams (Official Music Video)</h2>

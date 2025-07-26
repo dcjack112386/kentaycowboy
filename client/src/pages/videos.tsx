@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 const featuredVideo = {
   title: "Dirt Road Dreams (Official Music Video)",
   description: "The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.",
-  thumbnail: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=675"
+  videoId: "_YwwuNvo5Ys",
+  thumbnail: "https://img.youtube.com/vi/_YwwuNvo5Ys/maxresdefault.jpg"
 };
 
 const videos = [
@@ -63,19 +64,16 @@ export default function Videos() {
         <div className="max-w-4xl mx-auto mb-16">
           <Card className="overflow-hidden shadow-xl">
             <div className="relative aspect-video bg-black">
-              <img 
-                src={featuredVideo.thumbnail} 
-                alt="Featured music video" 
-                className="w-full h-full object-cover"
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src={`https://www.youtube.com/embed/${featuredVideo.videoId}`}
+                title={featuredVideo.title}
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowFullScreen
+                className="w-full h-full"
               />
-              <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center group hover:bg-opacity-20 transition-all cursor-pointer">
-                <Button 
-                  size="icon"
-                  className="bg-country-orange hover:bg-country-orange-light w-20 h-20 rounded-full group-hover:scale-110 transition-transform"
-                >
-                  <Play className="h-8 w-8 ml-1" />
-                </Button>
-              </div>
             </div>
             <CardContent className="p-6 bg-country-brown text-white">
               <h2 className="text-2xl font-serif mb-2">{featuredVideo.title}</h2>
