@@ -25,7 +25,7 @@ export default function Header() {
   return (
     <header className="bg-country-brown-dark text-white shadow-lg fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-2">
           <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity relative z-10">
             <img 
               src={kentayLogo} 
