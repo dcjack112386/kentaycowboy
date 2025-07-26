@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const featuredVideo = {
   title: "Kentay Cowboy - Double Take",
-  description: "The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.",
+  description: "The official music video for Kentay's latest hit single",
   videoId: "_YwwuNvo5Ys",
   thumbnail: "https://img.youtube.com/vi/_YwwuNvo5Ys/maxresdefault.jpg"
 };

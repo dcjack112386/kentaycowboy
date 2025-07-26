@@ -717,7 +717,7 @@ function getVideosPage() {
                         </div>
                         <div class="p-6 bg-country-brown text-white">
                             <h2 class="text-2xl font-serif mb-2">Kentay Cowboy - Double Take</h2>
-                            <p class="text-country-tan">The official music video for Kentay's latest hit single, filmed on location at his family farm in Tennessee.</p>
+                            <p class="text-country-tan">The official music video for Kentay's latest hit single</p>
                         </div>
                     </div>
                 </div>
