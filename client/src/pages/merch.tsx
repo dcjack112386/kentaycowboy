@@ -107,7 +107,7 @@ export default function Merch() {
             <div className="md:flex">
               <div className="md:w-1/2">
                 <img 
-                  src={featuredProduct.image} 
+                  src="/attached_assets/IMG_6937_1753543718125.HEIC"
                   alt="Featured merchandise" 
                   className="w-full h-full object-cover"
                 />
