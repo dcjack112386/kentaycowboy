@@ -386,8 +386,8 @@ function getHomePage() {
         <!-- Hero Section -->
         <section class="relative h-screen flex items-center justify-center text-white">
             <div 
-                class="absolute inset-0 bg-cover bg-center bg-fixed"
-                style="background-image: url('jumbotron-bg.jpg'); background-size: 100% 100%;"
+                class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('jumbotron-bg.jpg');"
             ></div>
             <div class="absolute inset-0 bg-black bg-opacity-50"></div>
             

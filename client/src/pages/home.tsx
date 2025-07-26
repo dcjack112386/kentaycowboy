@@ -85,10 +85,9 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center text-white">
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url(${jumbotronBg})`,
-            backgroundSize: '100% 100%'
+            backgroundImage: `url(${jumbotronBg})`
           }}
         />
         <div className="absolute inset-0 bg-black bg-opacity-50" />
