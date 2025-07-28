@@ -125,7 +125,7 @@ export default function Music() {
                         style={{ borderRadius: '12px' }} 
                         src="https://open.spotify.com/embed/album/2XdrQtbcsyrpsOnZ8ARwwy?utm_source=generator" 
                         width="100%" 
-                        height="352" 
+                        height="280" 
                         frameBorder="0" 
                         allowFullScreen 
                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
