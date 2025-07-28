@@ -4,9 +4,9 @@ import { Play, Music as MusicIcon } from "lucide-react";
 import MusicPlayer from "@/components/ui/music-player";
 
 const featuredAlbum = {
-  title: "Country Roads & City Beats",
+  title: "Selfish Heart",
   description:
-    "Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.",
+    "Latest album featuring 8 tracks that blend traditional country storytelling with modern rap rhythms.",
   cover:
     "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
   tracks: [
