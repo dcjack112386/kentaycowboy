@@ -14,7 +14,7 @@ const featuredAlbum = {
 const albums = [
   {
     id: 1,
-    title: "Backroads & Beats",
+    title: "Vibe with Me",
     year: "2023",
     tracks: "10 tracks",
     cover:
