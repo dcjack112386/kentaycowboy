@@ -16,7 +16,7 @@ Preferred communication style: Simple, everyday language.
 - Added SoundButton component for interactive elements
 - Integrated sound toggle control in header for user preference
 - Added audio feedback to navigation, cart actions, and button interactions
-- Embedded authentic Spotify album in music player component
+- Embedded authentic Spotify track in music player component
 - Enhanced user engagement with contextual sound cues
 
 **January 2025**: Photo gallery page with lightbox functionality
