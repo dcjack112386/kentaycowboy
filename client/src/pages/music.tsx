@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Play, Music as MusicIcon } from "lucide-react";
+import { Play, Music as MusicIcon, Pause } from "lucide-react";
 import MusicPlayer from "@/components/ui/music-player";
+import { useState, useRef } from "react";
 
 const featuredAlbum = {
   title: "Selfish Heart",
@@ -60,6 +61,46 @@ const playerTracks = [
 ];
 
 export default function Music() {
+  const [currentPlayingTrack, setCurrentPlayingTrack] = useState<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Sample audio URLs - In production, these would be your actual track URLs
+  const trackAudioUrls: { [key: number]: string } = {
+    1: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    2: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    3: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    4: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    5: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    6: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    7: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+    8: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+  };
+
+  const handleTrackPlay = (trackId: number) => {
+    if (currentPlayingTrack === trackId) {
+      // Pause if already playing
+      if (audioRef.current) {
+        audioRef.current.pause();
+        setCurrentPlayingTrack(null);
+      }
+    } else {
+      // Play new track
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      
+      const audioUrl = trackAudioUrls[trackId];
+      if (audioUrl) {
+        audioRef.current = new Audio(audioUrl);
+        audioRef.current.play().catch(console.error);
+        setCurrentPlayingTrack(trackId);
+        
+        audioRef.current.onended = () => {
+          setCurrentPlayingTrack(null);
+        };
+      }
+    }
+  };
   return (
     <main className="py-16 bg-gradient-to-b from-country-cream to-white">
       <div className="container mx-auto px-4">
@@ -90,6 +131,7 @@ export default function Music() {
                     <div
                       key={track.id}
                       className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
+                      onClick={() => handleTrackPlay(track.id)}
                     >
                       <span>
                         {track.id}. {track.name}
@@ -98,7 +140,11 @@ export default function Music() {
                         <span className="text-sm text-gray-500">
                           {track.duration}
                         </span>
-                        <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                        {currentPlayingTrack === track.id ? (
+                          <Pause className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                        ) : (
+                          <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                        )}
                       </div>
                     </div>
                   ))}
