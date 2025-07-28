@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CartDrawer } from "@/components/ui/cart-drawer";
+import { SoundToggle } from "@/components/ui/sound-toggle";
+import { useSoundEffects } from "@/hooks/use-sound-effects";
 import kentayLogo from "@/assets/kentay-logo.png";
 
 const navigation = [
@@ -21,13 +23,18 @@ const navigation = [
 export default function Header() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { playSound } = useSoundEffects();
 
   return (
     <header className="bg-country-brown-dark text-white shadow-lg fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-3 relative">
           {/* Logo on the left */}
-          <Link href="/" className="hover:opacity-80 transition-opacity">
+          <Link 
+            href="/" 
+            className="hover:opacity-80 transition-opacity"
+            onClick={() => playSound('guitar-strum')}
+          >
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
@@ -44,15 +51,18 @@ export default function Header() {
                 className={`hover:text-country-orange-light transition-colors ${
                   location === item.href ? "text-country-orange-light" : ""
                 }`}
+                onMouseEnter={() => playSound('button-hover')}
+                onClick={() => playSound('page-navigation')}
               >
                 {item.name}
               </Link>
             ))}
           </nav>
           
-          {/* Cart on the right */}
-          <div className="flex items-center">
+          {/* Cart and Sound Toggle on the right */}
+          <div className="flex items-center space-x-2">
             <CartDrawer />
+            <SoundToggle />
           </div>
 
           {/* Mobile Menu Button */}

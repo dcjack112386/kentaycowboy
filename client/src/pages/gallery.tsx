@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/ui/sound-button";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { useSoundEffects } from "@/hooks/use-sound-effects";
 
 // Import gallery images from attached assets
 import img0913 from "@assets/IMG_0913_1753540778559.jpeg";
@@ -55,19 +57,24 @@ const galleryImages = [
 export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { playSound } = useSoundEffects();
 
   const openLightbox = (imageId: number) => {
+    playSound('harmonica');
     setSelectedImage(imageId);
     setIsDialogOpen(true);
   };
 
   const closeLightbox = () => {
+    playSound('whoosh');
     setIsDialogOpen(false);
     setSelectedImage(null);
   };
 
   const navigateImage = (direction: 'prev' | 'next') => {
     if (selectedImage === null) return;
+    
+    playSound('guitar-strum');
     
     const currentIndex = galleryImages.findIndex(img => img.id === selectedImage);
     let newIndex;
@@ -104,6 +111,7 @@ export default function Gallery() {
                 key={image.id} 
                 className="overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group"
                 onClick={() => openLightbox(image.id)}
+                onMouseEnter={() => playSound('button-hover')}
               >
                 <div className="relative">
                   <img 
@@ -113,9 +121,14 @@ export default function Gallery() {
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <Button variant="secondary" size="sm">
+                      <SoundButton 
+                        variant="secondary" 
+                        size="sm"
+                        soundEffect="cowbell"
+                        hoverSound={false}
+                      >
                         View Full Size
-                      </Button>
+                      </SoundButton>
                     </div>
                   </div>
                 </div>
@@ -137,33 +150,36 @@ export default function Gallery() {
             {currentImage && (
               <div className="relative w-full h-full flex items-center justify-center">
                 {/* Close Button */}
-                <Button
+                <SoundButton
                   variant="ghost"
                   size="icon"
+                  soundEffect="whoosh"
                   className="absolute top-4 right-4 z-10 text-white hover:bg-white/20"
                   onClick={closeLightbox}
                 >
                   <X className="h-6 w-6" />
-                </Button>
+                </SoundButton>
                 
                 {/* Navigation Buttons */}
-                <Button
+                <SoundButton
                   variant="ghost"
                   size="icon"
+                  soundEffect="guitar-strum"
                   className="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20"
                   onClick={() => navigateImage('prev')}
                 >
                   <ChevronLeft className="h-8 w-8" />
-                </Button>
+                </SoundButton>
                 
-                <Button
+                <SoundButton
                   variant="ghost"
                   size="icon"
+                  soundEffect="guitar-strum"
                   className="absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20"
                   onClick={() => navigateImage('next')}
                 >
                   <ChevronRight className="h-8 w-8" />
-                </Button>
+                </SoundButton>
                 
                 {/* Main Image */}
                 <img 

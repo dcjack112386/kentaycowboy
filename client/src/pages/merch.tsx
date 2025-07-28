@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/ui/sound-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
@@ -155,7 +156,8 @@ export default function Merch() {
                     </div>
                   </div>
                 </div>
-                <Button 
+                <SoundButton 
+                  soundEffect="cart-add"
                   className="bg-country-orange hover:bg-country-orange-light text-white font-semibold w-full"
                   onClick={() => handleAddToCart({
                     id: 0,
@@ -166,7 +168,7 @@ export default function Merch() {
                 >
                   <ShoppingCart className="w-4 h-4 mr-2" />
                   Add to Cart
-                </Button>
+                </SoundButton>
               </CardContent>
             </div>
           </Card>
@@ -187,12 +189,13 @@ export default function Merch() {
                   <p className="text-gray-600 mb-4">{product.description}</p>
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-bold text-country-orange">${product.price}</span>
-                    <Button 
+                    <SoundButton 
+                      soundEffect="cart-add"
                       className="bg-country-brown hover:bg-country-brown-dark text-white font-semibold"
                       onClick={() => handleAddToCart(product)}
                     >
                       Add to Cart
-                    </Button>
+                    </SoundButton>
                   </div>
                 </CardContent>
               </Card>

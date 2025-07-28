@@ -1,16 +1,30 @@
 import { ShoppingCart, Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/ui/sound-button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/lib/cart-context";
 import { useLocation } from "wouter";
+import { useSoundEffects } from "@/hooks/use-sound-effects";
 
 export function CartDrawer() {
   const { state: cartState, updateQuantity, removeItem } = useCart();
   const [, setLocation] = useLocation();
+  const { playSound } = useSoundEffects();
 
   const handleCheckout = () => {
+    playSound('success');
     setLocation("/checkout");
+  };
+
+  const handleUpdateQuantity = (id: number, quantity: number, size?: string, color?: string) => {
+    playSound('button-click');
+    updateQuantity(id, quantity, size, color);
+  };
+
+  const handleRemoveItem = (id: number, size?: string, color?: string) => {
+    playSound('whoosh');
+    removeItem(id, size, color);
   };
 
   return (
@@ -57,7 +71,7 @@ export function CartDrawer() {
                         variant="outline"
                         size="icon"
                         className="h-6 w-6"
-                        onClick={() => updateQuantity(item.id, item.quantity - 1, item.size, item.color)}
+                        onClick={() => handleUpdateQuantity(item.id, item.quantity - 1, item.size, item.color)}
                       >
                         <Minus className="h-3 w-3" />
                       </Button>
@@ -66,7 +80,7 @@ export function CartDrawer() {
                         variant="outline"
                         size="icon"
                         className="h-6 w-6"
-                        onClick={() => updateQuantity(item.id, item.quantity + 1, item.size, item.color)}
+                        onClick={() => handleUpdateQuantity(item.id, item.quantity + 1, item.size, item.color)}
                       >
                         <Plus className="h-3 w-3" />
                       </Button>
@@ -74,7 +88,7 @@ export function CartDrawer() {
                         variant="ghost"
                         size="icon"
                         className="h-6 w-6 text-red-500 hover:text-red-700"
-                        onClick={() => removeItem(item.id, item.size, item.color)}
+                        onClick={() => handleRemoveItem(item.id, item.size, item.color)}
                       >
                         <Trash2 className="h-3 w-3" />
                       </Button>
@@ -88,12 +102,13 @@ export function CartDrawer() {
                   <span className="font-semibold">Total:</span>
                   <span className="font-bold text-lg">${cartState.total.toFixed(2)}</span>
                 </div>
-                <Button 
+                <SoundButton 
                   onClick={handleCheckout}
+                  soundEffect="success"
                   className="w-full bg-country-orange hover:bg-country-orange-light"
                 >
                   Checkout
-                </Button>
+                </SoundButton>
               </div>
             </>
           )}

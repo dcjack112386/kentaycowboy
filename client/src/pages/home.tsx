@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Play, Calendar, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/ui/sound-button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -98,17 +99,21 @@ export default function Home() {
             This Cowboy comes with a kick
           </p>
           <div className="space-x-4">
-            <Button className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold">
+            <SoundButton 
+              soundEffect="guitar-strum"
+              className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold"
+            >
               <Play className="w-5 h-5 mr-2" />
               Listen Now
-            </Button>
-            <Button 
+            </SoundButton>
+            <SoundButton 
               variant="outline" 
-              className="border-2 border-white text-white hover:bg-white hover:text-country-brown px-8 py-3 font-semibold"
+              soundEffect="cowbell"
+              className="bg-[#db7707] border-2 border-white text-white hover:bg-white hover:text-country-brown px-8 py-3 font-semibold"
             >
               <Calendar className="w-5 h-5 mr-2" />
               Tour Dates
-            </Button>
+            </SoundButton>
           </div>
         </div>
       </section>
@@ -154,14 +159,15 @@ export default function Home() {
               required
               className="flex-1 bg-white border-0 focus:ring-2 focus:ring-country-orange"
             />
-            <Button 
+            <SoundButton 
               type="submit" 
               disabled={newsletterMutation.isPending}
+              soundEffect="success"
               className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold"
             >
               <Mail className="w-4 h-4 mr-2" />
               {newsletterMutation.isPending ? "Signing Up..." : "Sign Up"}
-            </Button>
+            </SoundButton>
           </form>
         </div>
       </section>
