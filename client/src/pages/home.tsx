@@ -95,7 +95,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black bg-opacity-50" />
         
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-4">Kentay Cowboy</h1>
+          <h1 className="text-5xl md:text-7xl font-western font-bold mb-4">Kentay Cowboy</h1>
           <p className="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
             This Cowboy comes with a kick
           </p>

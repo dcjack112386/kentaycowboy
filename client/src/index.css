@@ -55,7 +55,7 @@
   --ring: hsl(240, 4.9%, 83.9%);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&family=Rye:wght@400&display=swap');
 
 @layer base {
   * {
@@ -74,6 +74,10 @@
   
   .font-marker {
     font-family: 'Permanent Marker', cursive;
+  }
+  
+  .font-western {
+    font-family: 'Rye', serif;
   }
   
   .text-country-orange {
