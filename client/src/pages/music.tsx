@@ -22,11 +22,11 @@ const albums = [
   },
   {
     id: 2,
-    title: "Southern Stories",
-    year: "2022",
-    tracks: "8 tracks",
+    title: "LAYOVER",
+    year: "2024",
+    tracks: "1 song • 2 min 54 sec",
     cover:
-      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      "https://i.scdn.co/image/ab67616d00001e020b994b82a86a49abe6edc909",
   },
   {
     id: 3,
@@ -131,11 +131,19 @@ export default function Music() {
                   <Button
                     variant="ghost"
                     className="text-country-orange hover:text-country-brown font-semibold p-0"
-                    asChild={index === 0}
+                    asChild={index === 0 || index === 1}
                   >
                     {index === 0 ? (
                       <a 
                         href="https://open.spotify.com/album/2XdrQtbcsyrpsOnZ8ARwwy?si=YJB9TE0mQeC9c93JeHgsdA" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        Listen Now →
+                      </a>
+                    ) : index === 1 ? (
+                      <a 
+                        href="https://open.spotify.com/album/2x0xmPSTeEFO1Su9q5pfcK?si=tEL8yDT4QuK_xrHPfCzrYQ" 
                         target="_blank" 
                         rel="noopener noreferrer"
                       >
