@@ -7,6 +7,8 @@ import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { useToast } from "@/hooks/use-toast";
 
+import merch from "@assets/merch.jpg";
+
 const featuredProduct = {
   title: "Limited Edition Tour T-Shirt",
   description: "Official 2024 Summer Tour merchandise featuring exclusive vintage-inspired design. Made from premium cotton blend.",
@@ -108,7 +110,7 @@ export default function Merch() {
             <div className="md:flex">
               <div className="md:w-1/2">
                 <img 
-                  src="/attached_assets/IMG_6937_1753543718125.HEIC"
+                  src={merch}
                   alt="Featured merchandise" 
                   className="w-full h-full object-cover"
                 />
