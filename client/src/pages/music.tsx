@@ -5,13 +5,15 @@ import MusicPlayer from "@/components/ui/music-player";
 
 const featuredAlbum = {
   title: "Country Roads & City Beats",
-  description: "Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.",
-  cover: "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+  description:
+    "Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.",
+  cover:
+    "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
   tracks: [
     { id: 1, name: "Dirt Road Dreams", duration: "3:45" },
     { id: 2, name: "City Lights, Country Nights", duration: "4:12" },
     { id: 3, name: "Backwood Hustle", duration: "3:28" },
-  ]
+  ],
 };
 
 const albums = [
@@ -20,63 +22,77 @@ const albums = [
     title: "Backroads & Beats",
     year: "2023",
     tracks: "10 tracks",
-    cover: "https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+    cover:
+      "https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
   },
   {
     id: 2,
     title: "Southern Stories",
     year: "2022",
     tracks: "8 tracks",
-    cover: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+    cover:
+      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
   },
   {
     id: 3,
     title: "First Mile",
     year: "2021",
     tracks: "6 tracks",
-    cover: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
-  }
+    cover:
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+  },
 ];
 
 const playerTracks = [
   {
     id: 1,
-    title: "Dirt Road Dreams",
+    title: "Why they mad",
     artist: "Kentay Cowboy",
     duration: "3:45",
-    cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100"
-  }
+    cover:
+      "https://open.spotify.com/track/0dmrCoqQy9TnTnyJYXveHA?si=01a44f691ec34705",
+  },
 ];
 
 export default function Music() {
   return (
     <main className="py-16 bg-gradient-to-b from-country-cream to-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">Music</h1>
-        
+        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">
+          Music
+        </h1>
+
         {/* Featured Album */}
         <div className="max-w-4xl mx-auto mb-16">
           <Card className="overflow-hidden shadow-xl">
             <div className="md:flex">
               <div className="md:w-1/2">
-                <img 
-                  src={featuredAlbum.cover} 
-                  alt="Album cover" 
+                <img
+                  src={featuredAlbum.cover}
+                  alt="Album cover"
                   className="w-full h-full object-cover"
                 />
               </div>
               <CardContent className="md:w-1/2 p-8">
-                <h2 className="text-3xl font-serif mb-4 text-country-brown-dark">{featuredAlbum.title}</h2>
-                <p className="text-gray-600 mb-6">{featuredAlbum.description}</p>
+                <h2 className="text-3xl font-serif mb-4 text-country-brown-dark">
+                  {featuredAlbum.title}
+                </h2>
+                <p className="text-gray-600 mb-6">
+                  {featuredAlbum.description}
+                </p>
                 <div className="space-y-3 mb-6">
                   {featuredAlbum.tracks.map((track) => (
-                    <div 
+                    <div
                       key={track.id}
                       className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
                     >
-                      <span>{track.id}. {track.name}</span>
+                      <span>
+                        {track.id}. {track.name}
+                      </span>
                       <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-500">{track.duration}</span>
+                        <span className="text-sm text-gray-500">
+                          {track.duration}
+                        </span>
                         <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
                       </div>
                     </div>
@@ -98,19 +114,31 @@ export default function Music() {
 
         {/* Discography */}
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif text-center mb-8 text-country-brown-dark">Discography</h2>
+          <h2 className="text-3xl font-serif text-center mb-8 text-country-brown-dark">
+            Discography
+          </h2>
           <div className="grid md:grid-cols-3 gap-8">
             {albums.map((album) => (
-              <Card key={album.id} className="overflow-hidden hover:shadow-xl transition-shadow">
-                <img 
-                  src={album.cover} 
-                  alt="Album cover" 
+              <Card
+                key={album.id}
+                className="overflow-hidden hover:shadow-xl transition-shadow"
+              >
+                <img
+                  src={album.cover}
+                  alt="Album cover"
                   className="w-full h-64 object-cover"
                 />
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-serif mb-2 text-country-brown-dark">{album.title}</h3>
-                  <p className="text-gray-600 mb-4">{album.year} • {album.tracks}</p>
-                  <Button variant="ghost" className="text-country-orange hover:text-country-brown font-semibold p-0">
+                  <h3 className="text-xl font-serif mb-2 text-country-brown-dark">
+                    {album.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4">
+                    {album.year} • {album.tracks}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    className="text-country-orange hover:text-country-brown font-semibold p-0"
+                  >
                     Listen Now →
                   </Button>
                 </CardContent>
