@@ -20,86 +20,71 @@ export default function MusicPlayer({ tracks, currentTrack }: MusicPlayerProps) 
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState([25]);
   const [currentTime] = useState("1:23");
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   
-  const displayTrack = currentTrack || tracks[0];
+  const currentTrack_ = currentTrack || tracks[currentTrackIndex];
   
-  // Spotify track information
-  const spotifyTrack = {
-    id: "0dmrCoqQy9TnTnyJYXveHA",
-    embedUrl: "https://open.spotify.com/embed/track/0dmrCoqQy9TnTnyJYXveHA?utm_source=generator",
-    title: "Now Playing on Spotify",
-    artist: "Kentay Cowboy"
+  const nextTrack = () => {
+    setCurrentTrackIndex((prev) => (prev + 1) % tracks.length);
+  };
+  
+  const previousTrack = () => {
+    setCurrentTrackIndex((prev) => (prev - 1 + tracks.length) % tracks.length);
   };
 
   return (
     <div className="bg-country-brown rounded-lg p-6 text-white">
       <h3 className="text-xl font-serif mb-4 text-center">Now Playing</h3>
       
-      {/* Spotify Embed */}
-      <div className="mb-6">
-        <iframe 
-          src={spotifyTrack.embedUrl}
-          width="100%" 
-          height="152" 
-          style={{ border: 0 }}
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-          loading="lazy"
-          className="rounded-lg"
+      <div className="flex items-center space-x-4 mb-4">
+        <img 
+          src={currentTrack_.cover} 
+          alt="Track cover" 
+          className="w-16 h-16 rounded object-cover"
         />
+        <div className="flex-1">
+          <h4 className="font-semibold">{currentTrack_.title}</h4>
+          <p className="text-country-tan">{currentTrack_.artist}</p>
+        </div>
       </div>
 
-      {displayTrack && (
-        <>
-          <div className="flex items-center space-x-4 mb-4">
-            <img 
-              src={displayTrack.cover} 
-              alt="Track cover" 
-              className="w-16 h-16 rounded object-cover"
-            />
-            <div className="flex-1">
-              <h4 className="font-semibold">{displayTrack.title}</h4>
-              <p className="text-country-tan">{displayTrack.artist}</p>
-            </div>
-          </div>
-        </>
-      )}
-      {displayTrack && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-center space-x-6">
-            <Button 
-              variant="ghost" 
-              size="icon"
-              className="text-white hover:text-country-orange-light hover:bg-country-brown-dark"
-            >
-              <SkipBack className="h-6 w-6" />
-            </Button>
-            <Button 
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full"
-            >
-              {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 ml-1" />}
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="icon"
-              className="text-white hover:text-country-orange-light hover:bg-country-brown-dark"
-            >
-              <SkipForward className="h-6 w-6" />
-            </Button>
-          </div>
-          <div className="flex items-center space-x-2">
-            <span className="text-sm text-country-tan">{currentTime}</span>
-            <Slider
-              value={progress}
-              onValueChange={setProgress}
-              max={100}
-              step={1}
-              className="flex-1"
-            />
-            <span className="text-sm text-country-tan">{displayTrack.duration}</span>
-          </div>
+      <div className="space-y-4">
+        <div className="flex items-center justify-center space-x-6">
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={previousTrack}
+            className="text-white hover:text-country-orange-light hover:bg-country-brown-dark"
+          >
+            <SkipBack className="h-6 w-6" />
+          </Button>
+          <Button 
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full"
+          >
+            {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 ml-1" />}
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={nextTrack}
+            className="text-white hover:text-country-orange-light hover:bg-country-brown-dark"
+          >
+            <SkipForward className="h-6 w-6" />
+          </Button>
         </div>
-      )}
+        <div className="flex items-center space-x-2">
+          <span className="text-sm text-country-tan">{currentTime}</span>
+          <Slider
+            value={progress}
+            onValueChange={setProgress}
+            max={100}
+            step={1}
+            className="flex-1"
+          />
+          <span className="text-sm text-country-tan">{currentTrack_.duration}</span>
+        </div>
+      </div>
     </div>
   );
 }
