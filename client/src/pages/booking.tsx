@@ -423,7 +423,7 @@ export default function Booking() {
                   <User className="w-8 h-8" />
                 </div>
                 <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Management</h4>
-                <p className="text-gray-600">Nashville Talent Group</p>
+                <p className="text-gray-600">Hang Em Up Ent</p>
               </div>
             </div>
           </div>
