@@ -111,58 +111,32 @@ export default function Music() {
             Discography
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {albums.map((album, index) => {
-              // Replace first album (Backroads & Beats) with EP embed
-              if (index === 0) {
-                return (
-                  <Card
-                    key="ep-embed"
-                    className="overflow-hidden hover:shadow-xl transition-shadow"
+            {albums.map((album) => (
+              <Card
+                key={album.id}
+                className="overflow-hidden hover:shadow-xl transition-shadow"
+              >
+                <img
+                  src={album.cover}
+                  alt="Album cover"
+                  className="w-full h-64 object-cover"
+                />
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-serif mb-2 text-country-brown-dark">
+                    {album.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4">
+                    {album.year} • {album.tracks}
+                  </p>
+                  <Button
+                    variant="ghost"
+                    className="text-country-orange hover:text-country-brown font-semibold p-0"
                   >
-                    <CardContent className="p-4">
-                      <iframe 
-                        data-testid="embed-iframe" 
-                        style={{ borderRadius: '12px' }} 
-                        src="https://open.spotify.com/embed/album/2XdrQtbcsyrpsOnZ8ARwwy?utm_source=generator" 
-                        width="100%" 
-                        height="280" 
-                        frameBorder="0" 
-                        allowFullScreen 
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                        loading="lazy"
-                      />
-                    </CardContent>
-                  </Card>
-                );
-              }
-              
-              return (
-                <Card
-                  key={album.id}
-                  className="overflow-hidden hover:shadow-xl transition-shadow"
-                >
-                  <img
-                    src={album.cover}
-                    alt="Album cover"
-                    className="w-full h-64 object-cover"
-                  />
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-serif mb-2 text-country-brown-dark">
-                      {album.title}
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      {album.year} • {album.tracks}
-                    </p>
-                    <Button
-                      variant="ghost"
-                      className="text-country-orange hover:text-country-brown font-semibold p-0"
-                    >
-                      Listen Now →
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
+                    Listen Now →
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </div>
