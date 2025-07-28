@@ -4,15 +4,20 @@ import { Play, Music as MusicIcon } from "lucide-react";
 import MusicPlayer from "@/components/ui/music-player";
 
 const featuredAlbum = {
-  title: "Country Roads & City Beats",
+  title: "Selfish Heart",
   description:
-    "Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.",
+    "Latest album featuring 8 songs that blend traditional country storytelling with modern rap rhythms.",
   cover:
-    "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+    "https://i.scdn.co/image/ab67616d00001e02481e1fbe20c9e8507ef55493",
   tracks: [
-    { id: 1, name: "Dirt Road Dreams", duration: "3:45" },
-    { id: 2, name: "City Lights, Country Nights", duration: "4:12" },
-    { id: 3, name: "Backwood Hustle", duration: "3:28" },
+    { id: 1, name: "Self Love", duration: "2:15" },
+    { id: 2, name: "Protect My Peace", duration: "2:11" },
+    { id: 3, name: "Liquor Talks", duration: "2:51" },
+    { id: 4, name: "Watch How You Prayin", duration: "2:56" },
+    { id: 5, name: "2 Fucks", duration: "2:21" },
+    { id: 6, name: "Lose Lose", duration: "2:57" },
+    { id: 7, name: "Lies", duration: "2:41" },
+    { id: 8, name: "Let Me Be", duration: "4:01" },
   ],
 };
 
@@ -98,9 +103,18 @@ export default function Music() {
                     </div>
                   ))}
                 </div>
-                <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
-                  <MusicIcon className="w-4 h-4 mr-2" />
-                  Listen on Spotify
+                <Button 
+                  className="bg-country-orange hover:bg-country-orange-light text-white font-semibold"
+                  asChild
+                >
+                  <a 
+                    href="https://open.spotify.com/album/2pH2Yz2BhOvJXBoUVXGRsB?si=aEDHRv_-S4qFjkizYbdN_g" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    <MusicIcon className="w-4 h-4 mr-2" />
+                    Listen on Spotify
+                  </a>
                 </Button>
               </CardContent>
             </div>
