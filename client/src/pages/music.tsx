@@ -9,11 +9,6 @@ const featuredAlbum = {
     "Latest album featuring 8 tracks that blend traditional country storytelling with modern rap rhythms.",
   cover:
     "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-  tracks: [
-    { id: 1, name: "Dirt Road Dreams", duration: "3:45" },
-    { id: 2, name: "City Lights, Country Nights", duration: "4:12" },
-    { id: 3, name: "Backwood Hustle", duration: "3:28" },
-  ],
 };
 
 const albums = [
@@ -116,6 +111,26 @@ export default function Music() {
             Discography
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
+            {/* Featured EP/Single */}
+            <Card className="md:col-span-3 overflow-hidden hover:shadow-xl transition-shadow mb-8">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-serif mb-4 text-country-brown-dark text-center">
+                  Latest EP
+                </h3>
+                <iframe 
+                  data-testid="embed-iframe" 
+                  style={{ borderRadius: '12px' }} 
+                  src="https://open.spotify.com/embed/album/2XdrQtbcsyrpsOnZ8ARwwy?utm_source=generator" 
+                  width="100%" 
+                  height="352" 
+                  frameBorder="0" 
+                  allowFullScreen 
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                  loading="lazy"
+                />
+              </CardContent>
+            </Card>
+
             {albums.map((album) => (
               <Card
                 key={album.id}
