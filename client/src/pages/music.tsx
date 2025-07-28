@@ -95,24 +95,7 @@ export default function Music() {
                   />
                 </div>
                 
-                <div className="space-y-3 mb-6">
-                  {featuredAlbum.tracks.map((track) => (
-                    <div
-                      key={track.id}
-                      className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
-                    >
-                      <span>
-                        {track.id}. {track.name}
-                      </span>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-500">
-                          {track.duration}
-                        </span>
-                        <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                
                 <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
                   <MusicIcon className="w-4 h-4 mr-2" />
                   Listen on Spotify
