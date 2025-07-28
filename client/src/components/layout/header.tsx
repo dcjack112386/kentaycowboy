@@ -38,8 +38,7 @@ export default function Header() {
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="w-auto"
-              style={{ height: '148px' }}
+              className="h-12 w-auto"
             />
           </Link>
           
