@@ -14,11 +14,11 @@ const featuredAlbum = {
 const albums = [
   {
     id: 1,
-    title: "Vibe with Me",
-    year: "2023",
-    tracks: "10 tracks",
+    title: "VIBE WITH ME",
+    year: "2025",
+    tracks: "1 song • 3 min 25 sec",
     cover:
-      "https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      "https://i.scdn.co/image/ab67616d00001e02dae2854257f6c17a21fe5554",
   },
   {
     id: 2,
