@@ -4,11 +4,16 @@ import { Play, Music as MusicIcon } from "lucide-react";
 import MusicPlayer from "@/components/ui/music-player";
 
 const featuredAlbum = {
-  title: "Selfish Heart",
+  title: "Country Roads & City Beats",
   description:
-    "Latest album featuring 8 tracks that blend traditional country storytelling with modern rap rhythms.",
+    "Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.",
   cover:
     "https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+  tracks: [
+    { id: 1, name: "Dirt Road Dreams", duration: "3:45" },
+    { id: 2, name: "City Lights, Country Nights", duration: "4:12" },
+    { id: 3, name: "Backwood Hustle", duration: "3:28" },
+  ],
 };
 
 const albums = [
@@ -75,22 +80,24 @@ export default function Music() {
                 <p className="text-gray-600 mb-6">
                   {featuredAlbum.description}
                 </p>
-                {/* Latest Album Spotify Embed */}
-                <div className="mb-6">
-                  <iframe 
-                    data-testid="embed-iframe" 
-                    style={{ borderRadius: '12px' }} 
-                    src="https://open.spotify.com/embed/album/2pH2Yz2BhOvJXBoUVXGRsB?utm_source=generator&theme=0" 
-                    width="100%" 
-                    height="352" 
-                    frameBorder="0" 
-                    allowFullScreen 
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                    loading="lazy"
-                  />
+                <div className="space-y-3 mb-6">
+                  {featuredAlbum.tracks.map((track) => (
+                    <div
+                      key={track.id}
+                      className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
+                    >
+                      <span>
+                        {track.id}. {track.name}
+                      </span>
+                      <div className="flex items-center space-x-2">
+                        <span className="text-sm text-gray-500">
+                          {track.duration}
+                        </span>
+                        <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                
-                
                 <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
                   <MusicIcon className="w-4 h-4 mr-2" />
                   Listen on Spotify
