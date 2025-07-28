@@ -83,7 +83,8 @@ export default function Music() {
                 {/* Latest Album Spotify Embed */}
                 <div className="mb-6">
                   <iframe 
-                    style={{ borderRadius: '12px' }}
+                    data-testid="embed-iframe" 
+                    style={{ borderRadius: '12px' }} 
                     src="https://open.spotify.com/embed/album/2pH2Yz2BhOvJXBoUVXGRsB?utm_source=generator&theme=0" 
                     width="100%" 
                     height="352" 
