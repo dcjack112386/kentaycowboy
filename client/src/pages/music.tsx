@@ -80,6 +80,20 @@ export default function Music() {
                 <p className="text-gray-600 mb-6">
                   {featuredAlbum.description}
                 </p>
+                {/* Latest Album Spotify Embed */}
+                <div className="mb-6">
+                  <iframe 
+                    style={{ borderRadius: '12px' }}
+                    src="https://open.spotify.com/embed/album/2pH2Yz2BhOvJXBoUVXGRsB?utm_source=generator&theme=0" 
+                    width="100%" 
+                    height="352" 
+                    frameBorder="0" 
+                    allowFullScreen 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy"
+                  />
+                </div>
+                
                 <div className="space-y-3 mb-6">
                   {featuredAlbum.tracks.map((track) => (
                     <div
