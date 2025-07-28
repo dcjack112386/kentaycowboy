@@ -111,7 +111,7 @@ export default function Music() {
             Discography
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {albums.map((album) => (
+            {albums.map((album, index) => (
               <Card
                 key={album.id}
                 className="overflow-hidden hover:shadow-xl transition-shadow"
@@ -131,8 +131,19 @@ export default function Music() {
                   <Button
                     variant="ghost"
                     className="text-country-orange hover:text-country-brown font-semibold p-0"
+                    asChild={index === 0}
                   >
-                    Listen Now →
+                    {index === 0 ? (
+                      <a 
+                        href="https://open.spotify.com/album/2XdrQtbcsyrpsOnZ8ARwwy?si=YJB9TE0mQeC9c93JeHgsdA" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        Listen Now →
+                      </a>
+                    ) : (
+                      <span>Listen Now →</span>
+                    )}
                   </Button>
                 </CardContent>
               </Card>
