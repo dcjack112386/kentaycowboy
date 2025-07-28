@@ -40,22 +40,22 @@ const albums = [
   },
   {
     id: 3,
-    title: "First Mile",
-    year: "2021",
-    tracks: "6 tracks",
+    title: "Quality Time",
+    year: "2020",
+    tracks: "1 song • 3 min 50 sec",
     cover:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+      "https://i.scdn.co/image/ab67616d00001e026d60101277a392474388c72e",
   },
 ];
 
 const playerTracks = [
   {
     id: 1,
-    title: "Why they mad",
+    title: "Quality Time",
     artist: "Kentay Cowboy",
-    duration: "3:45",
+    duration: "3:50",
     cover:
-      "https://open.spotify.com/track/0dmrCoqQy9TnTnyJYXveHA?si=01a44f691ec34705",
+      "https://i.scdn.co/image/ab67616d00001e026d60101277a392474388c72e",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function Music() {
                   <Button
                     variant="ghost"
                     className="text-country-orange hover:text-country-brown font-semibold p-0"
-                    asChild={index === 0 || index === 1}
+                    asChild={index === 0 || index === 1 || index === 2}
                   >
                     {index === 0 ? (
                       <a 
@@ -165,6 +165,14 @@ export default function Music() {
                     ) : index === 1 ? (
                       <a 
                         href="https://open.spotify.com/album/2x0xmPSTeEFO1Su9q5pfcK?si=tEL8yDT4QuK_xrHPfCzrYQ" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        Listen Now →
+                      </a>
+                    ) : index === 2 ? (
+                      <a 
+                        href="https://open.spotify.com/album/7xPCgkjaGAj1HSkqpkcfVe?si=LhJggzZiScy8AcmAEDgAPQ" 
                         target="_blank" 
                         rel="noopener noreferrer"
                       >
