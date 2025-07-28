@@ -23,11 +23,11 @@ export default function MusicPlayer({ tracks, currentTrack }: MusicPlayerProps) 
   
   const displayTrack = currentTrack || tracks[0];
   
-  // Spotify track information
-  const spotifyTrack = {
-    id: "0dmrCoqQy9TnTnyJYXveHA",
-    embedUrl: "https://open.spotify.com/embed/track/0dmrCoqQy9TnTnyJYXveHA?utm_source=generator",
-    title: "Now Playing on Spotify",
+  // Spotify album information
+  const spotifyAlbum = {
+    id: "2pH2Yz2BhOvJXBoUVXGRsB",
+    embedUrl: "https://open.spotify.com/embed/album/2pH2Yz2BhOvJXBoUVXGRsB?utm_source=generator&theme=0",
+    title: "Latest Album",
     artist: "Kentay Cowboy"
   };
 
@@ -35,16 +35,16 @@ export default function MusicPlayer({ tracks, currentTrack }: MusicPlayerProps) 
     <div className="bg-country-brown rounded-lg p-6 text-white">
       <h3 className="text-xl font-serif mb-4 text-center">Now Playing</h3>
       
-      {/* Spotify Embed */}
+      {/* Spotify Album Embed */}
       <div className="mb-6">
         <iframe 
-          src={spotifyTrack.embedUrl}
+          src={spotifyAlbum.embedUrl}
           width="100%" 
-          height="152" 
-          style={{ border: 0 }}
+          height="352" 
+          style={{ border: 0, borderRadius: '12px' }}
+          allowFullScreen
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
           loading="lazy"
-          className="rounded-lg"
         />
       </div>
 
