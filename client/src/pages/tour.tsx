@@ -108,8 +108,13 @@ export default function Tour() {
                           Sold Out
                         </Button>
                       ) : (
-                        <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
-                          Buy Tickets
+                        <Button 
+                          className="bg-country-orange hover:bg-country-orange-light text-white font-semibold"
+                          asChild
+                        >
+                          <a href="https://summerofsins.com" target="_blank" rel="noopener noreferrer">
+                            Buy Tickets
+                          </a>
                         </Button>
                       )}
                       <Button 
