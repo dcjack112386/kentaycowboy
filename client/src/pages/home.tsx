@@ -31,10 +31,11 @@ const newsItems = [
   },
   {
     id: 3,
-    title: 'Behind the Music: "Dirt Road Dreams"',
-    excerpt: "The story behind my latest hit single and what it means to me...",
-    date: "February 20, 2024",
-    image: "https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+    title: 'Kentay Cowboy - Missin My Best Friend',
+    excerpt: "Dedicated to my brother, RIH...",
+    date: "November 14, 2021",
+    videoId: "pzyGpL7iDb4",
+    image: "https://img.youtube.com/vi/pzyGpL7iDb4/0.jpg"
   }
 ];
 
@@ -135,7 +136,26 @@ export default function Home() {
                   src={item.image} 
                   alt={item.title}
                   className="w-full h-48 object-cover"
+                  
                 />
+                <div
+                  className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  onClick={() =>
+                    item.id
+                      ? window.open(
+                          `https://www.youtube.com/watch?v=${item.videoId}`,
+                          "_blank",
+                        )
+                      : null
+                  }
+                >
+                  <Button
+                    size="icon"
+                    className="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full"
+                  >
+                    <Play className="h-5 w-5 ml-1" />
+                  </Button>
+                </div>
                 <CardContent className="p-6 bg-country-cream">
                   <h3 className="text-xl font-serif font-semibold mb-2 text-country-brown-dark">
                     {item.title}
