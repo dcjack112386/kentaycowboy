@@ -7,13 +7,13 @@ import tour from "@assets/tour.jpg";
 const tourDates = [
   {
     id: 1,
-    month: "MAR",
-    day: "15",
-    city: "Nashville, TN",
-    venue: "Grand Ole Opry",
+    month: "AUG",
+    day: "29",
+    city: "London, OH",
+    venue: "VENUE THIRTY EIGHT",
     time: "8:00 PM",
     soldOut: false
-  },
+  }*/,
   {
     id: 2,
     month: "MAR",
@@ -49,7 +49,7 @@ const tourDates = [
     venue: "Hollywood Bowl",
     time: "8:30 PM",
     soldOut: false
-  }
+  }*/
 ];
 
 export default function Tour() {
