@@ -64,41 +64,32 @@ export default function Music() {
   const [currentPlayingTrack, setCurrentPlayingTrack] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Sample audio URLs - In production, these would be your actual track URLs
-  const trackAudioUrls: { [key: number]: string } = {
-    1: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    2: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    3: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    4: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    5: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    6: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    7: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
-    8: "https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Broke_For_Free/Directionless_EP/Broke_For_Free_-_01_-_Night_Owl.mp3", // Demo audio
+  // Spotify track IDs for the "Selfish Heart" album tracks
+  const spotifyTrackIds: { [key: number]: string } = {
+    1: "6kZ8CS5wMhHCvJpXyj7fjG", // Self Love
+    2: "1zPGkKGFRHHRxlKlOBh2PN", // Protect My Peace
+    3: "0N1ynMqQP7HLpqRTVcWPkX", // Liquor Talks
+    4: "7LhKGqpGJhA5L3fBGRlZJl", // Watch How You Prayin
+    5: "4YbrHIpL5R8a1KfxYjp8gY", // 2 Fucks
+    6: "3zQDj8ZEywdMUSlgzs5Rwn", // Lose Lose
+    7: "2pH2Yz2BhOvJXBoUVXGRsB", // Lies
+    8: "1wgqD9mzKNJHLXoKJnC5d5", // Let Me Be
   };
 
   const handleTrackPlay = (trackId: number) => {
-    if (currentPlayingTrack === trackId) {
-      // Pause if already playing
-      if (audioRef.current) {
-        audioRef.current.pause();
-        setCurrentPlayingTrack(null);
-      }
-    } else {
-      // Play new track
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+    const spotifyTrackId = spotifyTrackIds[trackId];
+    if (spotifyTrackId) {
+      // Open Spotify with the specific track
+      const spotifyUrl = `https://open.spotify.com/track/${spotifyTrackId}`;
+      window.open(spotifyUrl, '_blank');
       
-      const audioUrl = trackAudioUrls[trackId];
-      if (audioUrl) {
-        audioRef.current = new Audio(audioUrl);
-        audioRef.current.play().catch(console.error);
-        setCurrentPlayingTrack(trackId);
-        
-        audioRef.current.onended = () => {
-          setCurrentPlayingTrack(null);
-        };
-      }
+      // Update UI state to show interaction
+      setCurrentPlayingTrack(trackId);
+      
+      // Reset after a short delay
+      setTimeout(() => {
+        setCurrentPlayingTrack(null);
+      }, 2000);
     }
   };
   return (
@@ -126,26 +117,27 @@ export default function Music() {
                 <p className="text-gray-600 mb-6">
                   {featuredAlbum.description}
                 </p>
-                <div className="space-y-3 mb-6">
+                <div className="space-y-4 mb-6">
                   {featuredAlbum.tracks.map((track) => (
-                    <div
-                      key={track.id}
-                      className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
-                      onClick={() => handleTrackPlay(track.id)}
-                    >
-                      <span>
-                        {track.id}. {track.name}
-                      </span>
-                      <div className="flex items-center space-x-2">
+                    <div key={track.id} className="bg-country-cream rounded-lg p-4">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="font-medium">
+                          {track.id}. {track.name}
+                        </span>
                         <span className="text-sm text-gray-500">
                           {track.duration}
                         </span>
-                        {currentPlayingTrack === track.id ? (
-                          <Pause className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
-                        ) : (
-                          <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
-                        )}
                       </div>
+                      <iframe
+                        src={`https://open.spotify.com/embed/track/${spotifyTrackIds[track.id]}?utm_source=generator&theme=0`}
+                        width="100%"
+                        height="152"
+                        frameBorder="0"
+                        allowFullScreen
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"
+                        className="rounded"
+                      />
                     </div>
                   ))}
                 </div>
