@@ -11,6 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 import jumbotronBg from "@/assets/jumbotron-bg.jpg";
+import selfishHeartCover from "@assets/Screenshot 2025-07-29 at 11.15.38 AM_1753806116103.png";
 
 const newsItems = [
   {
@@ -18,7 +19,7 @@ const newsItems = [
     title: 'New Album "Selfish Heart" Out Now!',
     excerpt: "Get ready for my latest collection of country rap anthems...",
     date: "February 5, 2025",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+    image: selfishHeartCover
   },
   {
     id: 2,
@@ -132,7 +133,7 @@ export default function Home() {
                 <img 
                   src={item.image} 
                   alt={item.title}
-                  className="w-full h-48 object-cover"
+                  className="w-full h-48 object-contain bg-black"
                 />
                 <CardContent className="p-6 bg-country-cream">
                   <h3 className="text-xl font-serif font-semibold mb-2 text-country-brown-dark">
