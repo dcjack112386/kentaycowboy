@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { storage } from "./storage";
 import { insertNewsletterSchema, insertFanMessageSchema, insertBookingSchema } from "@shared/schema";
 import { z } from "zod";
+import { sendBookingNotification } from "./email";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -89,6 +90,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertBookingSchema.parse(req.body);
       const booking = await storage.createBookingRequest(validatedData);
+      
+      // Send email notification to kentaybooking07@gmail.com
+      const emailSent = await sendBookingNotification({
+        contactName: validatedData.contactName,
+        email: validatedData.email,
+        phone: validatedData.phone,
+        organization: validatedData.organization,
+        eventType: validatedData.eventType,
+        eventDate: validatedData.eventDate,
+        location: validatedData.location,
+        expectedAttendance: validatedData.expectedAttendance,
+        startTime: validatedData.startTime,
+        duration: validatedData.duration,
+        budgetRange: validatedData.budgetRange,
+        specialRequests: validatedData.specialRequests,
+      });
+
+      if (!emailSent) {
+        console.warn('Failed to send booking notification email');
+        // Still return success since the booking was saved
+      }
+
       res.json({ success: true, data: booking });
     } catch (error) {
       if (error instanceof z.ZodError) {

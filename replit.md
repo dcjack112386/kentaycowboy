@@ -10,6 +10,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**July 2025**: Email notification system for booking requests
+- Implemented SendGrid email service integration
+- All booking inquiries now automatically sent to kentaybooking07@gmail.com
+- Created professional HTML email templates with booking details
+- Added error handling and logging for email delivery
+- Maintained data storage while adding email notification layer
+
 **January 2025**: Latest updates to website content and functionality
 - Updated main title to use western "Rye" font for authentic country aesthetic
 - Integrated authentic "Selfish Heart" album artwork in homepage news section
