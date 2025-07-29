@@ -15,7 +15,7 @@ import jumbotronBg from "@/assets/jumbotron-bg.jpg";
 const newsItems = [
   {
     id: 1,
-    title: 'New Album "Country Roads & City Beats" Coming Soon',
+    title: 'New Album "Selfish Heart" Out Now!',
     excerpt: "Get ready for my latest collection of country rap anthems...",
     date: "March 15, 2024",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
