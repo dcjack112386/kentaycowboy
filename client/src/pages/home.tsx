@@ -12,6 +12,7 @@ import { insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 import jumbotronBg from "@/assets/jumbotron-bg.jpg";
 import selfishHeartCover from "@/assets/selfish-heart-cover.png";
+import summerOfSinsLineup from "@/assets/summer-of-sins-lineup.jpg";
 
 const newsItems = [
   {
@@ -23,10 +24,10 @@ const newsItems = [
   },
   {
     id: 2,
-    title: "Summer Tour Announcement",
-    excerpt: "Hitting the road this summer with 25 shows across the country...",
-    date: "February 28, 2024",
-    image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+    title: "Summer of Sins Festival - London, OH",
+    excerpt: "Join Kentay Cowboy at the Summer of Sins festival featuring an incredible lineup...",
+    date: "August 29-30, 2025",
+    image: summerOfSinsLineup
   },
   {
     id: 3,
@@ -133,7 +134,7 @@ export default function Home() {
                 <img 
                   src={item.image} 
                   alt={item.title}
-                  className="w-full h-48 object-contain bg-black"
+                  className="w-full h-48 object-cover"
                 />
                 <CardContent className="p-6 bg-country-cream">
                   <h3 className="text-xl font-serif font-semibold mb-2 text-country-brown-dark">
