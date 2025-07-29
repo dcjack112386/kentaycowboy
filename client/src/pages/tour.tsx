@@ -75,7 +75,13 @@ export default function Tour() {
                 className="w-full max-w-md mx-auto rounded-lg mb-6"
               />
               <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
-                Get VIP Packages
+                <a
+                  href="https://summerofsins.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get VIP Packages
+                </a>
               </Button>
             </CardContent>
           </Card>
