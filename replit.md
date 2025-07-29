@@ -10,6 +10,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**January 2025**: Latest updates to website content and functionality
+- Updated main title to use western "Rye" font for authentic country aesthetic
+- Integrated authentic "Selfish Heart" album artwork in homepage news section
+- Updated album release news to "New Album 'Selfish Heart' Out Now!" with February 5, 2025 date
+- Enhanced music page with clickable track playback functionality
+- Updated "Quality Time" album information with authentic Spotify data and artwork
+- Fixed Tour Dates button navigation to properly link to tour page
+
 **January 2025**: Micro-interactions with playful country rap sound effects
 - Created comprehensive sound effects system with Web Audio API
 - Implemented country-themed audio feedback (guitar strum, harmonica, cowbell, etc.)
