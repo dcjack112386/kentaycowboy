@@ -63,9 +63,7 @@ export default function Tour() {
           <Card className="bg-country-brown text-white p-8">
             <CardContent className="p-0">
               <h2 className="text-3xl font-serif mb-4">Summer 2024 Tour</h2>
-              <p className="text-country-tan text-lg mb-6">
-                Join Kentay Cowboy on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"
-              </p>
+              <p className="text-country-tan text-lg mb-6">Join Kentay Cowboy on the Summer of Sins Tour in London, OH! </p>
               <img 
                 src={tour} 
                 alt="Kentay Cowboy Tour" 
