@@ -28,18 +28,19 @@ const videos = [
   },
   {
     id: 3,
-    title: "City Lights, Country Nights",
+    title: "Don't Scruff My Boots",
     type: "Music Video",
-    views: "3.2M views",
-    thumbnail: "https://img.youtube.com/vi/P2dVYeJ1gQY/maxresdefault.jpg",
+    views: "1.9K views",
+    videoId: "pN27A_HGW_c",
+    thumbnail: "https://img.youtube.com/vi/pN27A_HGW_c/maxresdefault.jpg",
   },
   {
     id: 4,
-    title: "Live at Red Rocks",
-    type: "Live Performance",
-    views: "1.8M views",
-    thumbnail:
-      "https://images.unsplash.com/photo-1501612780327-45045538702b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    title: "Red Handed",
+    type: "Official Video",
+    views: "24K views",
+    videoId: "urozMb8DQI0",
+    thumbnail: "https://img.youtube.com/vi/urozMb8DQI0/maxresdefault.jpg",
   },
   {
     id: 5,
