@@ -13,18 +13,18 @@ export type SoundEffect =
   | 'guitar-strum'
   | 'harmonica';
 
-// Sound effect configurations with country rap themed audio
+// Sound effect configurations with gunshot themed audio
 const soundEffects: Record<SoundEffect, { frequency: number; duration: number; volume: number }> = {
-  'button-hover': { frequency: 330, duration: 100, volume: 0.1 },
-  'button-click': { frequency: 440, duration: 150, volume: 0.2 },
-  'cart-add': { frequency: 523, duration: 200, volume: 0.3 },
-  'page-navigation': { frequency: 392, duration: 250, volume: 0.2 },
-  'success': { frequency: 659, duration: 400, volume: 0.3 },
-  'error': { frequency: 220, duration: 300, volume: 0.3 },
-  'whoosh': { frequency: 150, duration: 200, volume: 0.15 },
-  'cowbell': { frequency: 800, duration: 100, volume: 0.25 },
-  'guitar-strum': { frequency: 196, duration: 300, volume: 0.2 },
-  'harmonica': { frequency: 587, duration: 250, volume: 0.2 }
+  'button-hover': { frequency: 120, duration: 80, volume: 0.15 },
+  'button-click': { frequency: 180, duration: 200, volume: 0.25 },
+  'cart-add': { frequency: 150, duration: 250, volume: 0.3 },
+  'page-navigation': { frequency: 140, duration: 220, volume: 0.2 },
+  'success': { frequency: 160, duration: 300, volume: 0.3 },
+  'error': { frequency: 100, duration: 400, volume: 0.35 },
+  'whoosh': { frequency: 80, duration: 150, volume: 0.2 },
+  'cowbell': { frequency: 200, duration: 180, volume: 0.25 },
+  'guitar-strum': { frequency: 130, duration: 250, volume: 0.25 },
+  'harmonica': { frequency: 170, duration: 200, volume: 0.25 }
 };
 
 export function useSoundEffects() {
@@ -47,49 +47,65 @@ export function useSoundEffects() {
       const audioContext = getAudioContext();
       const config = soundEffects[effect];
       
-      // Create oscillator for the base tone
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
+      // Create noise-based gunshot sound
+      const bufferSize = audioContext.sampleRate * (config.duration / 1000);
+      const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+      const output = buffer.getChannelData(0);
       
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      
-      oscillator.frequency.setValueAtTime(config.frequency, audioContext.currentTime);
-      
-      // Add some country/western flavor based on effect type
-      switch (effect) {
-        case 'guitar-strum':
-          oscillator.type = 'sawtooth';
-          // Add slight frequency slide down for guitar-like effect
-          oscillator.frequency.exponentialRampToValueAtTime(
-            config.frequency * 0.9, 
-            audioContext.currentTime + config.duration / 1000
-          );
-          break;
-        case 'harmonica':
-          oscillator.type = 'square';
-          break;
-        case 'cowbell':
-          oscillator.type = 'triangle';
-          break;
-        case 'whoosh':
-          oscillator.type = 'sawtooth';
-          oscillator.frequency.exponentialRampToValueAtTime(
-            config.frequency * 0.5, 
-            audioContext.currentTime + config.duration / 1000
-          );
-          break;
-        default:
-          oscillator.type = 'sine';
+      // Generate white noise for gunshot base
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
       }
       
-      // Volume envelope
+      // Create buffer source and filters for gunshot character
+      const source = audioContext.createBufferSource();
+      const gainNode = audioContext.createGain();
+      const filterNode = audioContext.createBiquadFilter();
+      
+      source.buffer = buffer;
+      source.connect(filterNode);
+      filterNode.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      // Configure filter for different gunshot types
+      switch (effect) {
+        case 'button-hover':
+          // Light gunshot click
+          filterNode.type = 'highpass';
+          filterNode.frequency.setValueAtTime(800, audioContext.currentTime);
+          break;
+        case 'button-click':
+          // Sharp gunshot
+          filterNode.type = 'bandpass';
+          filterNode.frequency.setValueAtTime(400, audioContext.currentTime);
+          filterNode.Q.setValueAtTime(3, audioContext.currentTime);
+          break;
+        case 'cart-add':
+        case 'success':
+          // Deeper gunshot
+          filterNode.type = 'lowpass';
+          filterNode.frequency.setValueAtTime(300, audioContext.currentTime);
+          break;
+        case 'error':
+          // Heavy gunshot
+          filterNode.type = 'lowpass';
+          filterNode.frequency.setValueAtTime(200, audioContext.currentTime);
+          break;
+        default:
+          // Standard gunshot
+          filterNode.type = 'bandpass';
+          filterNode.frequency.setValueAtTime(config.frequency, audioContext.currentTime);
+          filterNode.Q.setValueAtTime(2, audioContext.currentTime);
+      }
+      
+      // Sharp attack and quick decay for gunshot envelope
       gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-      gainNode.gain.linearRampToValueAtTime(config.volume, audioContext.currentTime + 0.01);
+      gainNode.gain.linearRampToValueAtTime(config.volume, audioContext.currentTime + 0.005);
+      gainNode.gain.exponentialRampToValueAtTime(config.volume * 0.3, audioContext.currentTime + 0.02);
       gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + config.duration / 1000);
       
-      oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + config.duration / 1000);
+      source.start(audioContext.currentTime);
+      source.stop(audioContext.currentTime + config.duration / 1000);
       
     } catch (error) {
       console.warn('Sound effect failed to play:', error);
