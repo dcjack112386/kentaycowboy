@@ -11,7 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 import jumbotronBg from "@/assets/jumbotron-bg.jpg";
-import selfishHeartCover from "@assets/Screenshot 2025-07-29 at 11.15.38 AM_1753806116103.png";
+import selfishHeartCover from "@/assets/selfish-heart-cover.png";
 
 const newsItems = [
   {

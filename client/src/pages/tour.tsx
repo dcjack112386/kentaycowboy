@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock } from "lucide-react";
 
-import tour from "@assets/tour.jpg";
+import tour from "@/assets/tour.jpg";
 
 const tourDates = [
   {
