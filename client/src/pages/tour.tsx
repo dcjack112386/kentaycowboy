@@ -62,7 +62,7 @@ export default function Tour() {
         <div className="max-w-4xl mx-auto mb-16 text-center">
           <Card className="bg-country-brown text-white p-8">
             <CardContent className="p-0">
-              <h2 className="text-3xl font-serif mb-4">Summer 2024 Tour</h2>
+              <h2 className="text-3xl font-serif mb-4">Summer 2025 Tour</h2>
               <p className="text-country-tan text-lg mb-6">Join Kentay Cowboy on the Summer of Sins Tour in London, OH! </p>
               <img 
                 src={tour} 
