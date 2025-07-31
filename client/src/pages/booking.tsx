@@ -409,7 +409,7 @@ export default function Booking() {
                   <Phone className="w-8 h-8" />
                 </div>
                 <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Phone</h4>
-                <p className="text-gray-600">(615) 555-0123</p>
+                <p className="text-gray-600">(614) 740 - 2227</p>
               </div>
               <div>
                 <div className="bg-country-brown text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
