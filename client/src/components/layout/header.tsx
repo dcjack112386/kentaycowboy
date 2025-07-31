@@ -58,53 +58,74 @@ export default function Header() {
             ))}
           </nav>
           
-          {/* Sound Toggle on the right */}
+          {/* Right side controls */}
           <div className="flex items-center space-x-2">
+            {/* Sound Toggle - always visible */}
             <SoundToggle />
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-white hover:bg-country-brown">
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] bg-country-brown-dark text-white border-country-brown">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center space-x-3">
-                    <img 
-                      src={kentayLogo} 
-                      alt="Kentay Cowboy Logo" 
-                      className="h-8 sm:h-10 w-auto"
-                    />
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-white hover:bg-country-brown"
+            
+            {/* Mobile Menu Button - only visible on mobile */}
+            <div className="md:hidden">
+              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-white hover:bg-country-brown border border-white/20"
+                    onMouseEnter={() => playSound('button-hover')}
+                    onClick={() => playSound('button-click')}
                   >
-                    <X className="h-5 w-5" />
+                    <Menu className="h-6 w-6" />
                   </Button>
-                </div>
-                <nav className="flex flex-col space-y-4">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-lg hover:text-country-orange-light transition-colors ${
-                        location === item.href ? "text-country-orange-light" : ""
-                      }`}
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-country-brown-dark text-white border-country-brown">
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="flex items-center space-x-3">
+                      <img 
+                        src={kentayLogo} 
+                        alt="Kentay Cowboy Logo" 
+                        className="h-8 w-auto"
+                      />
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => {
+                        playSound('button-click');
+                        setMobileMenuOpen(false);
+                      }}
+                      className="text-white hover:bg-country-brown"
                     >
-                      {item.name}
-                    </Link>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
+                      <X className="h-5 w-5" />
+                    </Button>
+                  </div>
+                  <nav className="flex flex-col space-y-6">
+                    {navigation.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => {
+                          playSound('button-click');
+                          setMobileMenuOpen(false);
+                        }}
+                        className={`text-lg font-medium hover:text-country-orange-light transition-colors py-2 border-b border-white/10 ${
+                          location === item.href ? "text-country-orange-light" : ""
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </nav>
+                  
+                  {/* Sound Toggle in Mobile Menu */}
+                  <div className="mt-8 pt-6 border-t border-white/10">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-white/70">Sound Effects</span>
+                      <SoundToggle />
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </div>
