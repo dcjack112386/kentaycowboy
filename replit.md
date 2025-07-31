@@ -10,6 +10,11 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**July 2025**: Disabled merch page and shopping cart functionality
+- Removed merch page from navigation and routing
+- Temporarily disabled cart drawer and checkout functionality
+- Merch features can be re-enabled when needed
+
 **July 2025**: SSL certificate and comprehensive security implementation
 - Added HTTPS enforcement with automatic redirects in production
 - Implemented security headers (CSP, HSTS, X-Frame-Options, etc.)

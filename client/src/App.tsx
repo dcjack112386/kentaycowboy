@@ -30,7 +30,6 @@ function Router() {
           <Route path="/videos" component={Videos} />
           <Route path="/gallery" component={Gallery} />
           <Route path="/tour" component={Tour} />
-          <Route path="/merch" component={Merch} />
           <Route path="/checkout" component={Checkout} />
           <Route path="/blog" component={Blog} />
           <Route path="/booking" component={Booking} />

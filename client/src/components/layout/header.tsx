@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { CartDrawer } from "@/components/ui/cart-drawer";
+// import { CartDrawer } from "@/components/ui/cart-drawer"; // Disabled with merch
 import { SoundToggle } from "@/components/ui/sound-toggle";
 import { useSoundEffects } from "@/hooks/use-sound-effects";
 import kentayLogo from "@/assets/kentay-logo.png";
@@ -15,7 +15,6 @@ const navigation = [
   { name: "Videos", href: "/videos" },
   { name: "Gallery", href: "/gallery" },
   { name: "Tour", href: "/tour" },
-  { name: "Merch", href: "/merch" },
   { name: "Fan Blog", href: "/blog" },
   { name: "Booking", href: "/booking" },
 ];
@@ -59,9 +58,8 @@ export default function Header() {
             ))}
           </nav>
           
-          {/* Cart and Sound Toggle on the right */}
+          {/* Sound Toggle on the right */}
           <div className="flex items-center space-x-2">
-            <CartDrawer />
             <SoundToggle />
           </div>
 
