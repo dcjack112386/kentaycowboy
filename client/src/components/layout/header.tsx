@@ -37,7 +37,7 @@ export default function Header() {
             <img 
               src={kentayLogo} 
               alt="Kentay Cowboy Logo" 
-              className="h-12 w-auto"
+              className="h-10 sm:h-12 w-auto"
             />
           </Link>
           
@@ -60,75 +60,76 @@ export default function Header() {
           
           {/* Right side controls */}
           <div className="flex items-center space-x-2">
-            {/* Sound Toggle - always visible */}
-            <SoundToggle />
-            
-            {/* Mobile Menu Button - only visible on mobile */}
-            <div className="md:hidden">
-              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                <SheetTrigger asChild>
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    className="text-white hover:bg-country-brown border border-white/20"
-                    onMouseEnter={() => playSound('button-hover')}
-                    onClick={() => playSound('button-click')}
-                  >
-                    <Menu className="h-6 w-6" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-country-brown-dark text-white border-country-brown">
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="flex items-center space-x-3">
-                      <img 
-                        src={kentayLogo} 
-                        alt="Kentay Cowboy Logo" 
-                        className="h-8 w-auto"
-                      />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => {
-                        playSound('button-click');
-                        setMobileMenuOpen(false);
-                      }}
-                      className="text-white hover:bg-country-brown"
-                    >
-                      <X className="h-5 w-5" />
-                    </Button>
-                  </div>
-                  <nav className="flex flex-col space-y-6">
-                    {navigation.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => {
-                          playSound('button-click');
-                          setMobileMenuOpen(false);
-                        }}
-                        className={`text-lg font-medium hover:text-country-orange-light transition-colors py-2 border-b border-white/10 ${
-                          location === item.href ? "text-country-orange-light" : ""
-                        }`}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </nav>
-                  
-                  {/* Sound Toggle in Mobile Menu */}
-                  <div className="mt-8 pt-6 border-t border-white/10">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-white/70">Sound Effects</span>
-                      <SoundToggle />
-                    </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
+            {/* Sound Toggle - hidden on very small screens */}
+            <div className="hidden sm:block">
+              <SoundToggle />
             </div>
+            
+            {/* Mobile Menu Button - Force visible on small screens */}
+            <button 
+              className="md:hidden bg-country-orange hover:bg-country-orange-light text-white p-2 rounded-md border-2 border-white/50 shadow-lg min-h-[40px] min-w-[40px] flex items-center justify-center"
+              onClick={() => {
+                playSound('button-click');
+                setMobileMenuOpen(true);
+              }}
+              aria-label="Open mobile menu"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
           </div>
         </div>
       </div>
+      
+      {/* Mobile Menu Sheet */}
+      <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+        <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-country-brown-dark text-white border-country-brown">
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center space-x-3">
+              <img 
+                src={kentayLogo} 
+                alt="Kentay Cowboy Logo" 
+                className="h-8 w-auto"
+              />
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                playSound('button-click');
+                setMobileMenuOpen(false);
+              }}
+              className="text-white hover:bg-country-brown"
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
+          <nav className="flex flex-col space-y-6">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => {
+                  playSound('button-click');
+                  setMobileMenuOpen(false);
+                }}
+                className={`text-lg font-medium hover:text-country-orange-light transition-colors py-2 border-b border-white/10 ${
+                  location === item.href ? "text-country-orange-light" : ""
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+          
+          {/* Sound Toggle in Mobile Menu */}
+          <div className="mt-8 pt-6 border-t border-white/10">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-white/70">Sound Effects</span>
+              <SoundToggle />
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }
