@@ -60,13 +60,13 @@ export default function Gallery() {
   const { playSound } = useSoundEffects();
 
   const openLightbox = (imageId: number) => {
-    playSound('harmonica');
+    playSound('button-click');
     setSelectedImage(imageId);
     setIsDialogOpen(true);
   };
 
   const closeLightbox = () => {
-    playSound('whoosh');
+    playSound('button-click');
     setIsDialogOpen(false);
     setSelectedImage(null);
   };
@@ -91,13 +91,13 @@ export default function Gallery() {
   const currentImage = selectedImage ? galleryImages.find(img => img.id === selectedImage) : null;
 
   return (
-    <main className="py-16 bg-white">
+    <main className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">Photo Gallery</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">Photo Gallery</h1>
         
         {/* Gallery Introduction */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-lg text-gray-600 leading-relaxed">
+        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
             Take a look behind the scenes with Kentay Cowboy. From studio sessions to live performances, 
             these moments capture the authentic country rap experience that defines this cowboy's journey.
           </p>
@@ -105,7 +105,7 @@ export default function Gallery() {
 
         {/* Photo Grid */}
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {galleryImages.map((image) => (
               <Card 
                 key={image.id} 
@@ -117,7 +117,7 @@ export default function Gallery() {
                   <img 
                     src={image.src} 
                     alt={image.alt}
-                    className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-64 sm:h-72 md:h-80 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -132,8 +132,8 @@ export default function Gallery() {
                     </div>
                   </div>
                 </div>
-                <CardContent className="p-4">
-                  <p className="text-sm text-gray-600 text-center">{image.caption}</p>
+                <CardContent className="p-3 sm:p-4">
+                  <p className="text-xs sm:text-sm text-gray-600 text-center">{image.caption}</p>
                 </CardContent>
               </Card>
             ))}
@@ -153,7 +153,7 @@ export default function Gallery() {
                 <SoundButton
                   variant="ghost"
                   size="icon"
-                  soundEffect="whoosh"
+                  soundEffect="button-click"
                   className="absolute top-4 right-4 z-10 text-white hover:bg-white/20"
                   onClick={closeLightbox}
                 >

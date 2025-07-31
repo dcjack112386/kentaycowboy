@@ -97,15 +97,15 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-black bg-opacity-50" />
         
-        <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-western font-bold mb-4">Kentay Cowboy</h1>
-          <p className="text-xl md:text-2xl font-marker text-country-orange-light mb-8">
+        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-western font-bold mb-4 leading-tight">Kentay Cowboy</h1>
+          <p className="text-lg sm:text-xl md:text-2xl font-marker text-country-orange-light mb-8">
             This Cowboy comes with a kick
           </p>
-          <div className="space-x-4">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-4 justify-center items-center">
             <SoundButton 
               soundEffect="guitar-strum"
-              className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold"
+              className="bg-country-orange hover:bg-country-orange-light text-white px-6 sm:px-8 py-3 font-semibold w-full sm:w-auto"
             >
               <Play className="w-5 h-5 mr-2" />
               Listen Now
@@ -113,7 +113,7 @@ export default function Home() {
             <SoundButton 
               variant="outline" 
               soundEffect="cowbell"
-              className="bg-[#db7707] border-2 border-white text-white hover:bg-white hover:text-country-brown px-8 py-3 font-semibold"
+              className="bg-[#db7707] border-2 border-white text-white hover:bg-white hover:text-country-brown px-6 sm:px-8 py-3 font-semibold w-full sm:w-auto"
               asChild
             >
               <Link href="/tour">
@@ -126,42 +126,43 @@ export default function Home() {
       </section>
 
       {/* Latest News Section */}
-      <section className="py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-serif text-center mb-12 text-country-brown-dark">Latest News</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <h2 className="text-3xl sm:text-4xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">Latest News</h2>
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {newsItems.map((item) => (
-              <Card key={item.id} className="overflow-hidden hover:shadow-xl transition-shadow">
-                <img 
-                  src={item.image} 
-                  alt={item.title}
-                  className="w-full h-48 object-cover"
-                  
-                />
-                <div
-                  className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                  onClick={() =>
-                    item.id
-                      ? window.open(
+              <Card key={item.id} className="overflow-hidden hover:shadow-xl transition-shadow group">
+                <div className="relative">
+                  <img 
+                    src={item.image} 
+                    alt={item.title}
+                    className="w-full h-48 sm:h-56 md:h-48 object-cover"
+                  />
+                  {item.videoId && (
+                    <div
+                      className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      onClick={() =>
+                        window.open(
                           `https://www.youtube.com/watch?v=${item.videoId}`,
                           "_blank",
                         )
-                      : null
-                  }
-                >
-                  <Button
-                    size="icon"
-                    className="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full"
-                  >
-                    <Play className="h-5 w-5 ml-1" />
-                  </Button>
+                      }
+                    >
+                      <Button
+                        size="icon"
+                        className="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full"
+                      >
+                        <Play className="h-5 w-5 ml-1" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
-                <CardContent className="p-6 bg-country-cream">
-                  <h3 className="text-xl font-serif font-semibold mb-2 text-country-brown-dark">
+                <CardContent className="p-4 sm:p-6 bg-country-cream">
+                  <h3 className="text-lg sm:text-xl font-serif font-semibold mb-2 text-country-brown-dark leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 mb-4">{item.excerpt}</p>
-                  <span className="text-country-orange font-semibold">{item.date}</span>
+                  <p className="text-gray-600 mb-4 text-sm sm:text-base">{item.excerpt}</p>
+                  <span className="text-country-orange font-semibold text-sm sm:text-base">{item.date}</span>
                 </CardContent>
               </Card>
             ))}
@@ -170,30 +171,32 @@ export default function Home() {
       </section>
 
       {/* Mailing List Signup */}
-      <section className="py-16 bg-country-brown wood-pattern">
+      <section className="py-12 sm:py-16 bg-country-brown wood-pattern">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-serif text-white mb-6">Stay Connected</h2>
-          <p className="text-country-tan text-lg mb-8 max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-serif text-white mb-4 sm:mb-6">Stay Connected</h2>
+          <p className="text-country-tan text-base sm:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
             Be the first to know about new music, tour dates, and exclusive content. Join the Kentay Cowboy family!
           </p>
-          <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
-            <Input 
-              type="email" 
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="flex-1 bg-white border-0 focus:ring-2 focus:ring-country-orange"
-            />
-            <SoundButton 
-              type="submit" 
-              disabled={newsletterMutation.isPending}
-              soundEffect="success"
-              className="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 font-semibold"
-            >
-              <Mail className="w-4 h-4 mr-2" />
-              {newsletterMutation.isPending ? "Signing Up..." : "Sign Up"}
-            </SoundButton>
+          <form onSubmit={handleNewsletterSubmit} className="max-w-lg mx-auto">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Input 
+                type="email" 
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="flex-1 bg-white border-0 focus:ring-2 focus:ring-country-orange text-base py-3"
+              />
+              <SoundButton 
+                type="submit" 
+                disabled={newsletterMutation.isPending}
+                soundEffect="success"
+                className="bg-country-orange hover:bg-country-orange-light text-white px-6 sm:px-8 py-3 font-semibold w-full sm:w-auto"
+              >
+                <Mail className="w-4 h-4 mr-2" />
+                {newsletterMutation.isPending ? "Signing Up..." : "Sign Up"}
+              </SoundButton>
+            </div>
           </form>
         </div>
       </section>

@@ -102,23 +102,23 @@ export default function Booking() {
   };
 
   return (
-    <main className="py-16 bg-white">
+    <main className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Kentay Cowboy</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">Book Kentay Cowboy</h1>
         
         {/* Booking Hero */}
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-16">
           <Card className="overflow-hidden shadow-xl bg-country-brown">
-            <div className="md:flex">
-              <div className="md:w-1/2">
+            <div className="flex flex-col md:flex-row">
+              <div className="w-full md:w-1/2">
                 <img 
                   src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
                   alt="Concert stage" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-48 sm:h-64 md:h-full object-cover"
                 />
               </div>
-              <CardContent className="md:w-1/2 p-8 text-white">
-                <h2 className="text-3xl font-serif mb-6">Professional Entertainment</h2>
+              <CardContent className="w-full md:w-1/2 p-4 sm:p-6 md:p-8 text-white">
+                <h2 className="text-2xl sm:text-3xl font-serif mb-4 sm:mb-6">Professional Entertainment</h2>
                 <div className="space-y-4 mb-6">
                   {services.map((service) => (
                     <div key={service.id} className="flex items-center">
@@ -138,12 +138,12 @@ export default function Booking() {
         {/* Booking Form */}
         <div className="max-w-3xl mx-auto">
           <Card className="shadow-lg bg-country-cream">
-            <CardContent className="p-8">
-              <h2 className="text-3xl font-serif text-center mb-8 text-country-brown-dark">Request a Quote</h2>
+            <CardContent className="p-4 sm:p-6 md:p-8">
+              <h2 className="text-2xl sm:text-3xl font-serif text-center mb-6 sm:mb-8 text-country-brown-dark">Request a Quote</h2>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
                   {/* Contact Information */}
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="contactName"
@@ -172,7 +172,7 @@ export default function Booking() {
                     />
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="email"
@@ -401,29 +401,29 @@ export default function Booking() {
           </Card>
 
           {/* Contact Information */}
-          <div className="mt-12 text-center">
-            <h3 className="text-2xl font-serif mb-6 text-country-brown-dark">Other Ways to Reach Us</h3>
-            <div className="grid md:grid-cols-3 gap-8">
+          <div className="mt-8 sm:mt-12 text-center">
+            <h3 className="text-xl sm:text-2xl font-serif mb-4 sm:mb-6 text-country-brown-dark">Other Ways to Reach Us</h3>
+            <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
               <div>
-                <div className="bg-country-orange text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="w-8 h-8" />
+                <div className="bg-country-orange text-white w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <Phone className="w-6 h-6 sm:w-8 sm:h-8" />
                 </div>
-                <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Phone</h4>
-                <p className="text-gray-600">(614) 740 - 2227</p>
+                <h4 className="font-serif text-base sm:text-lg mb-2 text-country-brown-dark">Phone</h4>
+                <p className="text-gray-600 text-sm sm:text-base">(614) 740 - 2227</p>
               </div>
               <div>
-                <div className="bg-country-brown text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail className="w-8 h-8" />
+                <div className="bg-country-brown text-white w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <Mail className="w-6 h-6 sm:w-8 sm:h-8" />
                 </div>
-                <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Email</h4>
-                <p className="text-gray-600">kentaybooking07@gmail.com</p>
+                <h4 className="font-serif text-base sm:text-lg mb-2 text-country-brown-dark">Email</h4>
+                <p className="text-gray-600 text-sm sm:text-base break-all">kentaybooking07@gmail.com</p>
               </div>
               <div>
-                <div className="bg-country-orange-light text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <User className="w-8 h-8" />
+                <div className="bg-country-orange-light text-white w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <User className="w-6 h-6 sm:w-8 sm:h-8" />
                 </div>
-                <h4 className="font-serif text-lg mb-2 text-country-brown-dark">Management</h4>
-                <p className="text-gray-600">Hang Em Up Ent</p>
+                <h4 className="font-serif text-base sm:text-lg mb-2 text-country-brown-dark">Management</h4>
+                <p className="text-gray-600 text-sm sm:text-base">Hang Em Up Ent</p>
               </div>
             </div>
           </div>

@@ -102,55 +102,55 @@ export default function Music() {
     }
   };
   return (
-    <main className="py-16 bg-gradient-to-b from-country-cream to-white">
+    <main className="py-12 sm:py-16 bg-gradient-to-b from-country-cream to-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">
           Music
         </h1>
 
         {/* Featured Album */}
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-16">
           <Card className="overflow-hidden shadow-xl">
-            <div className="md:flex">
-              <div className="md:w-1/2">
+            <div className="flex flex-col md:flex-row">
+              <div className="w-full md:w-1/2">
                 <img
                   src={featuredAlbum.cover}
                   alt="Album cover"
-                  className="w-full h-full object-cover"
+                  className="w-full h-64 sm:h-80 md:h-full object-cover"
                 />
               </div>
-              <CardContent className="md:w-1/2 p-8">
-                <h2 className="text-3xl font-serif mb-4 text-country-brown-dark">
+              <CardContent className="w-full md:w-1/2 p-4 sm:p-6 md:p-8">
+                <h2 className="text-2xl sm:text-3xl font-serif mb-3 sm:mb-4 text-country-brown-dark">
                   {featuredAlbum.title}
                 </h2>
-                <p className="text-gray-600 mb-6">
+                <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                   {featuredAlbum.description}
                 </p>
-                <div className="space-y-3 mb-6">
+                <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
                   {featuredAlbum.tracks.map((track) => (
                     <div
                       key={track.id}
-                      className="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
+                      className="flex justify-between items-center p-2 sm:p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer group"
                       onClick={() => handleTrackPlay(track.id)}
                     >
-                      <span>
+                      <span className="text-sm sm:text-base font-medium truncate pr-2">
                         {track.id}. {track.name}
                       </span>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-sm text-gray-500">
+                      <div className="flex items-center space-x-2 flex-shrink-0">
+                        <span className="text-xs sm:text-sm text-gray-500">
                           {track.duration}
                         </span>
                         {currentPlayingTrack === track.id ? (
-                          <Pause className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                          <Pause className="w-3 h-3 sm:w-4 sm:h-4 text-country-orange group-hover:text-country-brown transition-colors" />
                         ) : (
-                          <Play className="w-4 h-4 text-country-orange group-hover:text-country-brown transition-colors" />
+                          <Play className="w-3 h-3 sm:w-4 sm:h-4 text-country-orange group-hover:text-country-brown transition-colors" />
                         )}
                       </div>
                     </div>
                   ))}
                 </div>
                 <Button 
-                  className="bg-country-orange hover:bg-country-orange-light text-white font-semibold"
+                  className="bg-country-orange hover:bg-country-orange-light text-white font-semibold w-full sm:w-auto"
                   asChild
                 >
                   <a 
@@ -168,16 +168,16 @@ export default function Music() {
         </div>
 
         {/* Music Player */}
-        <div className="max-w-2xl mx-auto mb-16">
+        <div className="max-w-2xl mx-auto mb-12 sm:mb-16">
           <MusicPlayer tracks={playerTracks} />
         </div>
 
         {/* Discography */}
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif text-center mb-8 text-country-brown-dark">
+          <h2 className="text-2xl sm:text-3xl font-serif text-center mb-6 sm:mb-8 text-country-brown-dark">
             Discography
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {albums.map((album, index) => (
               <Card
                 key={album.id}
@@ -186,13 +186,13 @@ export default function Music() {
                 <img
                   src={album.cover}
                   alt="Album cover"
-                  className="w-full h-64 object-cover"
+                  className="w-full h-48 sm:h-56 md:h-64 object-cover"
                 />
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-serif mb-2 text-country-brown-dark">
+                <CardContent className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-serif mb-2 text-country-brown-dark">
                     {album.title}
                   </h3>
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">
                     {album.year} • {album.tracks}
                   </p>
                   <Button

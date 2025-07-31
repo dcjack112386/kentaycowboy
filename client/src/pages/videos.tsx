@@ -78,14 +78,14 @@ const videos = [
 
 export default function Videos() {
   return (
-    <main className="py-16 bg-white">
+    <main className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">
           Videos
         </h1>
 
         {/* Featured Video */}
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-16">
           <Card className="overflow-hidden shadow-xl">
             <div className="relative aspect-video bg-black">
               <iframe
@@ -99,21 +99,21 @@ export default function Videos() {
                 className="w-full h-full"
               />
             </div>
-            <CardContent className="p-6 bg-country-brown text-white">
-              <h2 className="text-2xl font-serif mb-2">
+            <CardContent className="p-4 sm:p-6 bg-country-brown text-white">
+              <h2 className="text-xl sm:text-2xl font-serif mb-2">
                 {featuredVideo.title}
               </h2>
-              <p className="text-country-tan">{featuredVideo.description}</p>
+              <p className="text-country-tan text-sm sm:text-base">{featuredVideo.description}</p>
             </CardContent>
           </Card>
         </div>
 
         {/* Video Grid */}
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif text-center mb-8 text-country-brown-dark">
+          <h2 className="text-2xl sm:text-3xl font-serif text-center mb-6 sm:mb-8 text-country-brown-dark">
             Music Videos & Performances
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {videos.map((video) => (
               <Card
                 key={video.id}
@@ -144,11 +144,11 @@ export default function Videos() {
                     </Button>
                   </div>
                 </div>
-                <CardContent className="p-4">
-                  <h3 className="font-serif text-lg mb-1 text-country-brown-dark">
+                <CardContent className="p-3 sm:p-4">
+                  <h3 className="font-serif text-base sm:text-lg mb-1 text-country-brown-dark leading-tight">
                     {video.title}
                   </h3>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-gray-600 text-xs sm:text-sm">
                     {video.type} • {video.views}
                   </p>
                 </CardContent>

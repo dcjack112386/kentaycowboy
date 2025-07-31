@@ -54,25 +54,25 @@ const tourDates = [
 
 export default function Tour() {
   return (
-    <main className="py-16 bg-gradient-to-b from-country-cream to-white">
+    <main className="py-12 sm:py-16 bg-gradient-to-b from-country-cream to-white">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-serif text-center mb-12 text-country-brown-dark">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">
           Tour Dates
         </h1>
 
         {/* Tour Hero */}
-        <div className="max-w-4xl mx-auto mb-16 text-center">
-          <Card className="bg-country-brown text-white p-8">
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-16 text-center">
+          <Card className="bg-country-brown text-white p-4 sm:p-6 md:p-8">
             <CardContent className="p-0">
-              <h2 className="text-3xl font-serif mb-4">Summer 2025 Tour</h2>
-              <p className="text-country-tan text-lg mb-6">
+              <h2 className="text-2xl sm:text-3xl font-serif mb-3 sm:mb-4">Summer 2025 Tour</h2>
+              <p className="text-country-tan text-base sm:text-lg mb-4 sm:mb-6">
                 Join Kentay Cowboy on the Summer of Sins Tour in London,
                 OH!{" "}
               </p>
               <img
                 src={tour}
                 alt="Kentay Cowboy Tour"
-                className="w-full max-w-md mx-auto rounded-lg mb-6"
+                className="w-full max-w-xs sm:max-w-md mx-auto rounded-lg mb-4 sm:mb-6"
               />
               <Button className="bg-country-orange hover:bg-country-orange-light text-white font-semibold">
                 <a
@@ -89,45 +89,45 @@ export default function Tour() {
 
         {/* Tour Dates */}
         <div className="max-w-4xl mx-auto">
-          <div className="space-y-4">
+          <div className="space-y-4 sm:space-y-6">
             {tourDates.map((date) => (
               <Card key={date.id} className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between">
-                    <div className="mb-4 md:mb-0">
-                      <div className="flex items-center space-x-4">
-                        <div className="text-center">
-                          <div className="text-2xl font-bold text-country-orange">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-start sm:items-center space-x-3 sm:space-x-4">
+                        <div className="text-center flex-shrink-0">
+                          <div className="text-lg sm:text-2xl font-bold text-country-orange">
                             {date.month}
                           </div>
-                          <div className="text-3xl font-serif text-country-brown-dark">
+                          <div className="text-2xl sm:text-3xl font-serif text-country-brown-dark">
                             {date.day}
                           </div>
                         </div>
-                        <div>
-                          <h3 className="text-xl font-serif text-country-brown-dark flex items-center">
-                            <MapPin className="w-5 h-5 mr-2" />
-                            {date.city}
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-lg sm:text-xl font-serif text-country-brown-dark flex items-center">
+                            <MapPin className="w-4 h-4 sm:w-5 sm:h-5 mr-2 flex-shrink-0" />
+                            <span className="truncate">{date.city}</span>
                           </h3>
-                          <p className="text-gray-600">{date.venue}</p>
-                          <p className="text-sm text-gray-500 flex items-center">
-                            <Clock className="w-4 h-4 mr-1" />
+                          <p className="text-gray-600 text-sm sm:text-base truncate">{date.venue}</p>
+                          <p className="text-xs sm:text-sm text-gray-500 flex items-center">
+                            <Clock className="w-3 h-3 sm:w-4 sm:h-4 mr-1 flex-shrink-0" />
                             {date.time}
                           </p>
                         </div>
                       </div>
                     </div>
-                    <div className="flex space-x-3">
+                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full md:w-auto">
                       {date.soldOut ? (
                         <Button
                           disabled
-                          className="bg-gray-400 text-white cursor-not-allowed"
+                          className="bg-gray-400 text-white cursor-not-allowed w-full sm:w-auto"
                         >
                           Sold Out
                         </Button>
                       ) : (
                         <Button
-                          className="bg-country-orange hover:bg-country-orange-light text-white font-semibold"
+                          className="bg-country-orange hover:bg-country-orange-light text-white font-semibold w-full sm:w-auto"
                           asChild
                         >
                           <a
@@ -141,7 +141,7 @@ export default function Tour() {
                       )}
                       <Button
                         variant="outline"
-                        className="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white font-semibold"
+                        className="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white font-semibold w-full sm:w-auto"
                       >
                         VIP
                       </Button>
