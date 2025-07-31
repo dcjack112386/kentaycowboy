@@ -2,6 +2,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Baby, Mic, Star } from "lucide-react";
 
+import IMG_3663 from "@assets/IMG_3663.jpg";
+
 const milestones = [
   {
     icon: Baby,
@@ -33,7 +35,7 @@ export default function About() {
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <img 
-                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000" 
+                src={IMG_3663} 
                 alt="Kentay Cowboy with guitar" 
                 className="rounded-lg shadow-xl w-full"
               />
