@@ -155,7 +155,7 @@ export default function Footer() {
                 className="w-12 h-12 rounded object-cover"
               />
               <div>
-                <h5 className="font-semibold">Country Roads & City Beats</h5>
+                <h5 className="font-semibold">Selfish Heart</h5>
                 <p className="text-country-tan text-sm">Available Now</p>
               </div>
             </div>
