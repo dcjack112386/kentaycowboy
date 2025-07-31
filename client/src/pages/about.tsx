@@ -40,9 +40,7 @@ export default function About() {
             </div>
             <div>
               <h2 className="text-3xl font-serif mb-6 text-country-brown-dark">From Small Town to Big Dreams</h2>
-              <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                Born and raised in the heart of Tennessee, Kentay Cowboy brings an authentic blend of country soul and modern rap energy to the music scene. Growing up on a farm outside Nashville, Kentay's music tells the stories of rural America with a contemporary twist that resonates with audiences everywhere.
-              </p>
+              <p className="text-gray-700 text-lg leading-relaxed mb-6">Born and raised in the heart of Ohio, Kentay Cowboy brings an authentic blend of country soul and modern rap energy to the music scene. Growing up in the Midwest, Kentay's music tells the stories of urban America with a contemporary twist that resonates with audiences everywhere.</p>
               <p className="text-gray-700 text-lg leading-relaxed mb-6">
                 With influences ranging from Johnny Cash to Eminem, Kentay creates a unique sound that bridges generations and genres. His debut album "Backroads & Beats" topped the country rap charts and established him as a rising star in the music industry.
               </p>
