@@ -33,6 +33,7 @@ export default function Footer() {
                 size="icon"
                 className="text-country-tan hover:text-country-orange-light hover:bg-country-brown"
               >
+                <a href="https://www.facebook.com/share/15BP2Z7wsj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"/>
                 <Facebook className="h-5 w-5" />
               </Button>
               <Button
@@ -40,6 +41,7 @@ export default function Footer() {
                 size="icon"
                 className="text-country-tan hover:text-country-orange-light hover:bg-country-brown"
               >
+                <a href="https://www.instagram.com/kentaycowboy?igsh=MXNubzk4bTJ4aGdtbw==" target="_blank" rel="noopener noreferrer"/>
                 <Instagram className="h-5 w-5" />
               </Button>
               <Button
