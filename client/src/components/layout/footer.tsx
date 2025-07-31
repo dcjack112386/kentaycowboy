@@ -173,10 +173,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-country-brown pt-8 text-center">
-          <p className="text-country-tan">
-            &copy; 2024 Kentay Cowboy. All rights reserved. | Website by
-            Nashville Digital
-          </p>
+          <p className="text-country-tan">© 2024 Kentay Cowboy. All rights reserved. | Website by Get With Me Customs</p>
         </div>
       </div>
     </footer>
