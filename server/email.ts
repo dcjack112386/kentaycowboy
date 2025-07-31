@@ -4,6 +4,12 @@ if (!process.env.SENDGRID_API_KEY) {
   throw new Error("SENDGRID_API_KEY environment variable must be set");
 }
 
+// Validate SendGrid API key format for additional security
+const apiKey = process.env.SENDGRID_API_KEY;
+if (!apiKey.startsWith('SG.') && process.env.NODE_ENV === 'production') {
+  console.warn('Warning: SendGrid API key may not be in the correct format');
+}
+
 const mailService = new MailService();
 mailService.setApiKey(process.env.SENDGRID_API_KEY);
 
@@ -22,8 +28,31 @@ interface BookingEmailParams {
   specialRequests?: string | null;
 }
 
+import { sanitizeInput, sanitizePhone, isValidEmail } from './security';
+
 export async function sendBookingNotification(booking: BookingEmailParams): Promise<boolean> {
   try {
+    // Validate email format
+    if (!isValidEmail(booking.email)) {
+      console.error('Invalid email format:', booking.email);
+      return false;
+    }
+
+    // Sanitize all inputs for security
+    const sanitizedBooking = {
+      contactName: sanitizeInput(booking.contactName),
+      email: sanitizeInput(booking.email, 254), // Email max length
+      phone: sanitizePhone(booking.phone),
+      organization: sanitizeInput(booking.organization),
+      eventType: sanitizeInput(booking.eventType),
+      eventDate: sanitizeInput(booking.eventDate),
+      location: sanitizeInput(booking.location),
+      expectedAttendance: booking.expectedAttendance ? Math.max(0, Math.min(1000000, booking.expectedAttendance)) : null,
+      startTime: sanitizeInput(booking.startTime),
+      duration: sanitizeInput(booking.duration),
+      budgetRange: sanitizeInput(booking.budgetRange),
+      specialRequests: sanitizeInput(booking.specialRequests, 2000), // Allow longer special requests
+    };
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9f9f9; padding: 20px;">
         <div style="background-color: #8B4513; color: white; padding: 20px; text-align: center;">
@@ -36,20 +65,20 @@ export async function sendBookingNotification(booking: BookingEmailParams): Prom
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513; width: 30%;">Name:</td>
-              <td style="padding: 8px 0;">${booking.contactName}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.contactName}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Email:</td>
-              <td style="padding: 8px 0;">${booking.email}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.email}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Phone:</td>
-              <td style="padding: 8px 0;">${booking.phone}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.phone}</td>
             </tr>
-            ${booking.organization ? `
+            ${sanitizedBooking.organization ? `
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Organization:</td>
-              <td style="padding: 8px 0;">${booking.organization}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.organization}</td>
             </tr>
             ` : ''}
           </table>
@@ -58,52 +87,52 @@ export async function sendBookingNotification(booking: BookingEmailParams): Prom
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513; width: 30%;">Event Type:</td>
-              <td style="padding: 8px 0;">${booking.eventType}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.eventType}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Date:</td>
-              <td style="padding: 8px 0;">${booking.eventDate}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.eventDate}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Location:</td>
-              <td style="padding: 8px 0;">${booking.location}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.location}</td>
             </tr>
-            ${booking.expectedAttendance ? `
+            ${sanitizedBooking.expectedAttendance ? `
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Expected Attendees:</td>
-              <td style="padding: 8px 0;">${booking.expectedAttendance}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.expectedAttendance}</td>
             </tr>
             ` : ''}
-            ${booking.startTime ? `
+            ${sanitizedBooking.startTime ? `
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Start Time:</td>
-              <td style="padding: 8px 0;">${booking.startTime}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.startTime}</td>
             </tr>
             ` : ''}
-            ${booking.duration ? `
+            ${sanitizedBooking.duration ? `
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Duration:</td>
-              <td style="padding: 8px 0;">${booking.duration}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.duration}</td>
             </tr>
             ` : ''}
-            ${booking.budgetRange ? `
+            ${sanitizedBooking.budgetRange ? `
             <tr>
               <td style="padding: 8px 0; font-weight: bold; color: #8B4513;">Budget Range:</td>
-              <td style="padding: 8px 0;">${booking.budgetRange}</td>
+              <td style="padding: 8px 0;">${sanitizedBooking.budgetRange}</td>
             </tr>
             ` : ''}
           </table>
 
-          ${booking.specialRequests ? `
+          ${sanitizedBooking.specialRequests ? `
           <h2 style="color: #8B4513; margin-top: 30px;">Special Requests</h2>
           <div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 10px;">
-            <p style="margin: 0; line-height: 1.6;">${booking.specialRequests}</p>
+            <p style="margin: 0; line-height: 1.6;">${sanitizedBooking.specialRequests}</p>
           </div>
           ` : ''}
 
           <div style="margin-top: 30px; padding: 20px; background-color: #e8f4f8; border-radius: 5px;">
             <p style="margin: 0; font-size: 14px; color: #666;">
-              <strong>Next Steps:</strong> Reply to this email or contact ${booking.contactName} directly at ${booking.email} or ${booking.phone} to discuss availability and pricing.
+              <strong>Next Steps:</strong> Reply to this email or contact ${sanitizedBooking.contactName} directly at ${sanitizedBooking.email} or ${sanitizedBooking.phone} to discuss availability and pricing.
             </p>
           </div>
         </div>
@@ -114,32 +143,32 @@ export async function sendBookingNotification(booking: BookingEmailParams): Prom
 New Booking Inquiry for Kentay Cowboy
 
 Contact Information:
-- Name: ${booking.contactName}
-- Email: ${booking.email}
-- Phone: ${booking.phone}
-${booking.organization ? `- Organization: ${booking.organization}` : ''}
+- Name: ${sanitizedBooking.contactName}
+- Email: ${sanitizedBooking.email}
+- Phone: ${sanitizedBooking.phone}
+${sanitizedBooking.organization ? `- Organization: ${sanitizedBooking.organization}` : ''}
 
 Event Details:
-- Event Type: ${booking.eventType}
-- Date: ${booking.eventDate}
-- Location: ${booking.location}
-${booking.expectedAttendance ? `- Expected Attendees: ${booking.expectedAttendance}` : ''}
-${booking.startTime ? `- Start Time: ${booking.startTime}` : ''}
-${booking.duration ? `- Duration: ${booking.duration}` : ''}
-${booking.budgetRange ? `- Budget Range: ${booking.budgetRange}` : ''}
+- Event Type: ${sanitizedBooking.eventType}
+- Date: ${sanitizedBooking.eventDate}
+- Location: ${sanitizedBooking.location}
+${sanitizedBooking.expectedAttendance ? `- Expected Attendees: ${sanitizedBooking.expectedAttendance}` : ''}
+${sanitizedBooking.startTime ? `- Start Time: ${sanitizedBooking.startTime}` : ''}
+${sanitizedBooking.duration ? `- Duration: ${sanitizedBooking.duration}` : ''}
+${sanitizedBooking.budgetRange ? `- Budget Range: ${sanitizedBooking.budgetRange}` : ''}
 
-${booking.specialRequests ? `Special Requests:\n${booking.specialRequests}` : ''}
+${sanitizedBooking.specialRequests ? `Special Requests:\n${sanitizedBooking.specialRequests}` : ''}
 
-Next Steps: Reply to this email or contact ${booking.contactName} directly at ${booking.email} or ${booking.phone} to discuss availability and pricing.
+Next Steps: Reply to this email or contact ${sanitizedBooking.contactName} directly at ${sanitizedBooking.email} or ${sanitizedBooking.phone} to discuss availability and pricing.
     `;
 
     await mailService.send({
       to: 'kentaybooking07@gmail.com',
       from: 'noreply@kentaycowboy.com', // You may need to verify this domain in SendGrid
-      subject: `New Booking Inquiry: ${booking.eventType} - ${booking.eventDate}`,
+      subject: `New Booking Inquiry: ${sanitizedBooking.eventType} - ${sanitizedBooking.eventDate}`,
       text: emailText,
       html: emailHtml,
-      replyTo: booking.email,
+      replyTo: sanitizedBooking.email,
     });
 
     return true;

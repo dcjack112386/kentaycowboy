@@ -1,10 +1,59 @@
 import express, { type Request, Response, NextFunction } from "express";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { SECURITY_CONFIG, enforceHTTPS, setSecurityHeaders } from "./security";
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+
+// Security middleware - Trust proxy for Replit deployment
+app.set('trust proxy', 1);
+
+// Force HTTPS redirect (except for health checks)
+app.use(enforceHTTPS);
+
+// Additional security headers
+app.use(setSecurityHeaders);
+
+// Helmet for security headers
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: SECURITY_CONFIG.CSP_DIRECTIVES
+  },
+  hsts: {
+    maxAge: 31536000, // 1 year
+    includeSubDomains: true,
+    preload: true
+  }
+}));
+
+// Rate limiting
+const limiter = rateLimit({
+  ...SECURITY_CONFIG.RATE_LIMITS.general,
+  message: {
+    error: "Too many requests from this IP, please try again later."
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Apply rate limiting to API routes only
+app.use('/api', limiter);
+
+// Stricter rate limiting for booking submissions
+const bookingLimiter = rateLimit({
+  ...SECURITY_CONFIG.RATE_LIMITS.booking,
+  message: {
+    error: "Too many booking requests from this IP, please try again later."
+  }
+});
+
+app.use('/api/booking', bookingLimiter);
+
+// Body parsing with size limits
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: false, limit: '10mb' }));
 
 app.use((req, res, next) => {
   const start = Date.now();
@@ -34,6 +83,15 @@ app.use((req, res, next) => {
   });
 
   next();
+});
+
+// Health check endpoint for monitoring
+app.get('/health', (req, res) => {
+  res.status(200).json({ 
+    status: 'healthy',
+    timestamp: new Date().toISOString(),
+    env: process.env.NODE_ENV || 'unknown'
+  });
 });
 
 (async () => {

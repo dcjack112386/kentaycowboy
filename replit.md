@@ -10,6 +10,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**July 2025**: SSL certificate and comprehensive security implementation
+- Added HTTPS enforcement with automatic redirects in production
+- Implemented security headers (CSP, HSTS, X-Frame-Options, etc.)
+- Created rate limiting for API endpoints (100 requests/15min general, 5 bookings/hour)
+- Added input sanitization and validation for all user inputs
+- Configured Content Security Policy to prevent XSS attacks
+- Added health check endpoint for monitoring
+- Enhanced email security with input validation and sanitization
+
 **July 2025**: Email notification system for booking requests
 - Implemented SendGrid email service integration
 - All booking inquiries now automatically sent to kentaybooking07@gmail.com
