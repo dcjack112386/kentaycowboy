@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="flex items-center space-x-3 mb-4">
               <img
                 src={kentayLogo}
-                alt="Kentay Cowboy Logo"
+                alt="KentayCowboy Logo"
                 className="h-12 sm:h-16 md:h-20 w-auto"
               />
             </div>

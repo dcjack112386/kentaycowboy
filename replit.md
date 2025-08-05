@@ -1,8 +1,8 @@
-# Kentay Cowboy Artist Website
+# KentayCowboy Artist Website
 
 ## Overview
 
-This is a full-stack artist website for Kentay Cowboy, a country rap artist. The application combines a React frontend with TypeScript, an Express backend, and PostgreSQL database using Drizzle ORM. The website features modern UI components, real-time data management, and artist-specific functionality like fan messaging, newsletter subscriptions, and booking requests.
+This is a full-stack artist website for KentayCowboy, a country rap artist. The application combines a React frontend with TypeScript, an Express backend, and PostgreSQL database using Drizzle ORM. The website features modern UI components, real-time data management, and artist-specific functionality like fan messaging, newsletter subscriptions, and booking requests.
 
 ## User Preferences
 
@@ -70,7 +70,7 @@ Preferred communication style: Simple, everyday language.
 - Configured Stripe payment processing with secure API keys
 - Updated booking email to kentaybooking07@gmail.com
 
-**January 2025**: Artist name updated from "Jake Rivers" to "Kentay Cowboy" throughout entire application
+**January 2025**: Artist name updated from "Jake Rivers" to "KentayCowboy" throughout entire application
 - Updated all React/TypeScript components and pages
 - Updated HTML/JavaScript static version 
 - Updated headers, footers, navigation, and page content

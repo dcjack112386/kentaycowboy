@@ -36,7 +36,7 @@ export default function Header() {
           >
             <img 
               src={kentayLogo} 
-              alt="Kentay Cowboy Logo" 
+              alt="KentayCowboy Logo" 
               className="h-10 sm:h-12 w-auto"
             />
           </Link>
@@ -87,7 +87,7 @@ export default function Header() {
             <div className="flex items-center space-x-3">
               <img 
                 src={kentayLogo} 
-                alt="Kentay Cowboy Logo" 
+                alt="KentayCowboy Logo" 
                 className="h-8 w-auto"
               />
             </div>

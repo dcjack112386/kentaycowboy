@@ -25,13 +25,13 @@ const newsItems = [
   {
     id: 2,
     title: "Summer of Sins Festival - London, OH",
-    excerpt: "Join Kentay Cowboy at the Summer of Sins festival featuring an incredible lineup...",
+    excerpt: "Join KentayCowboy at the Summer of Sins festival featuring an incredible lineup...",
     date: "August 29-30, 2025",
     image: summerOfSinsLineup
   },
   {
     id: 3,
-    title: 'Kentay Cowboy - Missin My Best Friend',
+    title: 'KentayCowboy - Missin My Best Friend',
     excerpt: "Dedicated to my brother, RIH...",
     date: "November 14, 2021",
     videoId: "pzyGpL7iDb4",
@@ -52,7 +52,7 @@ export default function Home() {
     onSuccess: () => {
       toast({
         title: "Success!",
-        description: "You've been added to our mailing list. Welcome to the Kentay Cowboy family!",
+        description: "You've been added to our mailing list. Welcome to the KentayCowboy family!",
       });
       setEmail("");
       queryClient.invalidateQueries({ queryKey: ['/api/newsletter'] });
@@ -98,7 +98,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black bg-opacity-50" />
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-western font-bold mb-4 leading-tight">Kentay Cowboy</h1>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-western font-bold mb-4 leading-tight">KentayCowboy</h1>
           <p className="text-lg sm:text-xl md:text-2xl font-marker text-country-orange-light mb-8">
             This Cowboy comes with a kick
           </p>

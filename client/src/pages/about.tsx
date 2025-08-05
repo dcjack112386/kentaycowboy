@@ -30,20 +30,20 @@ export default function About() {
     <main className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">About Kentay Cowboy</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-center mb-8 sm:mb-12 text-country-brown-dark">About KentayCowboy</h1>
           
           <div className="grid gap-8 md:grid-cols-2 md:gap-12 items-center mb-12 sm:mb-16">
             <div className="order-2 md:order-1">
               <img 
                 src={IMG_3663} 
-                alt="Kentay Cowboy with guitar" 
+                alt="KentayCowboy with guitar" 
                 className="rounded-lg shadow-xl w-full max-w-md mx-auto md:max-w-none"
               />
             </div>
             <div className="order-1 md:order-2">
               <h2 className="text-2xl sm:text-3xl font-serif mb-4 sm:mb-6 text-country-brown-dark">From Small Town to Big Dreams</h2>
-              <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">Born and raised in the heart of Ohio, Kentay Cowboy brings an authentic blend of country soul and modern rap energy to the music scene. Growing up in the Midwest, Kentay's music tells the stories of urban America with a contemporary twist that resonates with audiences everywhere.</p>
-              <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">With influences from many rap and country artists, Kentay creates a unique sound that bridges generations and genres. His debut album "Selfish Heart" has been doing numbers since its release.</p>
+              <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">Born and raised in the heart of Ohio, KentayCowboy brings an authentic blend of country soul and modern rap energy to the music scene. Growing up in the Midwest, KentayCowboy's music tells the stories of urban America with a contemporary twist that resonates with audiences everywhere.</p>
+              <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">With influences from many rap and country artists, KentayCowboy creates a unique sound that bridges generations and genres. His debut album "Selfish Heart" has been doing numbers since its release.</p>
               <div className="flex flex-wrap gap-2 sm:gap-4">
                 <Badge variant="secondary" className="bg-country-orange text-white px-3 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm font-semibold">
                   Country Rap
