@@ -1,0 +1,1248 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jake Rivers - Country Rap Artist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'country-orange': '#D97706',
+                        'country-orange-light': '#F59E0B',
+                        'country-brown': '#92400E',
+                        'country-brown-dark': '#78350F',
+                        'country-cream': '#FEF3C7',
+                        'country-tan': '#FDE68A'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                        'marker': ['Permanent Marker', 'cursive']
+                    },
+                    backgroundImage: {
+                        'wood-texture': "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"wood\" x=\"0\" y=\"0\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\"><rect width=\"20\" height=\"20\" fill=\"%2392400E\"/><path d=\"M0 0h20v20H0z\" fill=\"%2378350F\" opacity=\"0.1\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23wood)\"/></svg>')"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .wood-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(120, 53, 15, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(120, 53, 15, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px, 20px 20px, 10px 10px;
+        }
+    </style>
+</head>
+<body class="bg-country-cream font-sans">
+    <!-- Navigation Header -->
+    <header class="bg-country-brown-dark text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-guitar text-country-orange-light text-2xl"></i>
+                    <h1 class="text-2xl font-serif font-bold">Jake Rivers</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="home">Home</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="about">About</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="music">Music</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="videos">Videos</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="tour">Tour</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="merch">Merch</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="blog">Fan Blog</a>
+                    <a href="#" class="nav-link hover:text-country-orange-light transition-colors" data-page="booking">Booking</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <nav id="mobile-menu" class="md:hidden hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="home">Home</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="about">About</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="music">Music</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="videos">Videos</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="tour">Tour</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="merch">Merch</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="blog">Fan Blog</a>
+                    <a href="#" class="nav-link block py-2 hover:text-country-orange-light transition-colors" data-page="booking">Booking</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- @COMPONENT: HomePage -->
+    <main id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center text-white">
+            <!-- A country music artist performing on stage with dramatic lighting -->
+            <div class="absolute inset-0 bg-cover bg-center bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2000&h=1200');"></div>
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Jake Rivers</h1>
+                <p class="text-xl md:text-2xl font-marker text-country-orange-light mb-8">Country Rap • Authentic Sound • Southern Soul</p>
+                <div class="space-x-4">
+                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        <i class="fas fa-play mr-2"></i>Listen Now
+                    </button>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-country-brown px-8 py-3 rounded-lg font-semibold transition-colors">
+                        Tour Dates
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest News Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-serif text-center mb-12 text-country-brown-dark">Latest News</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <article class="bg-country-cream rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <!-- A rustic country barn with golden hour lighting -->
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Country barn landscape" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-semibold mb-2 text-country-brown-dark">New Album "Country Roads & City Beats" Coming Soon</h3>
+                            <p class="text-gray-600 mb-4">Get ready for my latest collection of country rap anthems...</p>
+                            <span class="text-country-orange font-semibold">March 15, 2024</span>
+                        </div>
+                    </article>
+
+                    <article class="bg-country-cream rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <!-- A vintage microphone on a wooden stage -->
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Vintage microphone" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-semibold mb-2 text-country-brown-dark">Summer Tour Announcement</h3>
+                            <p class="text-gray-600 mb-4">Hitting the road this summer with 25 shows across the country...</p>
+                            <span class="text-country-orange font-semibold">February 28, 2024</span>
+                        </div>
+                    </article>
+
+                    <article class="bg-country-cream rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                        <!-- A guitar leaning against a wooden fence in countryside -->
+                        <img src="https://pixabay.com/get/gafcee06e677a7c6af6c57d7e5c219b40606902d118afc9a091f2d0eb8640299cf8e836149fa3ce5ccf81b06d59a83d89fa8d272cf784455ad905f470b5bf8fb4_1280.jpg" alt="Guitar in countryside" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-semibold mb-2 text-country-brown-dark">Behind the Music: "Dirt Road Dreams"</h3>
+                            <p class="text-gray-600 mb-4">The story behind my latest hit single and what it means to me...</p>
+                            <span class="text-country-orange font-semibold">February 20, 2024</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mailing List Signup -->
+        <section class="py-16 bg-country-brown wood-pattern">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-serif text-white mb-6">Stay Connected</h2>
+                <p class="text-country-tan text-lg mb-8 max-w-2xl mx-auto">Be the first to know about new music, tour dates, and exclusive content. Join the Jake Rivers family!</p>
+                <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                    <button type="submit" class="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 rounded-lg font-semibold transition-colors" data-event="click:handleNewsletterSignup">
+                        Sign Up
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: AboutPage -->
+    <main id="about" class="page-section">
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">About Jake Rivers</h1>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                        <div>
+                            <!-- A country music artist holding a guitar in casual attire -->
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=1000" alt="Jake Rivers with guitar" class="rounded-lg shadow-xl w-full">
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-serif mb-6 text-country-brown-dark">From Small Town to Big Dreams</h2>
+                            <p class="text-gray-700 text-lg leading-relaxed mb-6" data-mock="true">
+                                Born and raised in the heart of Tennessee, Jake Rivers brings an authentic blend of country soul and modern rap energy to the music scene. Growing up on a farm outside Nashville, Jake's music tells the stories of rural America with a contemporary twist that resonates with audiences everywhere.
+                            </p>
+                            <p class="text-gray-700 text-lg leading-relaxed mb-6" data-mock="true">
+                                With influences ranging from Johnny Cash to Eminem, Jake creates a unique sound that bridges generations and genres. His debut album "Backroads & Beats" topped the country rap charts and established him as a rising star in the music industry.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <span class="bg-country-orange text-white px-4 py-2 rounded-full font-semibold">Country Rap</span>
+                                <span class="bg-country-brown text-white px-4 py-2 rounded-full font-semibold">Singer-Songwriter</span>
+                                <span class="bg-country-orange-light text-white px-4 py-2 rounded-full font-semibold">Producer</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-country-cream rounded-lg p-8 mb-16">
+                        <h3 class="text-2xl font-serif mb-6 text-country-brown-dark text-center">Musical Journey</h3>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div class="bg-country-orange text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-child text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">Early Years</h4>
+                                <p class="text-gray-600" data-mock="true">Started playing guitar at age 8, writing songs about farm life and small-town dreams.</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-country-brown text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-microphone text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">First Break</h4>
+                                <p class="text-gray-600" data-mock="true">Discovered at local talent show, signed first record deal at 19.</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-country-orange-light text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-star text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">Rising Star</h4>
+                                <p class="text-gray-600" data-mock="true">Multiple chart-topping hits and sold-out concerts across the nation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <blockquote class="text-2xl font-serif italic text-country-brown-dark mb-4" data-mock="true">
+                            "Music is the language of the soul, and I speak in country rhythms with urban poetry."
+                        </blockquote>
+                        <cite class="text-country-orange font-semibold">- Jake Rivers</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: AboutPage -->
+
+    <!-- @COMPONENT: MusicPage -->
+    <main id="music" class="page-section">
+        <section class="py-16 bg-gradient-to-b from-country-cream to-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Music</h1>
+                
+                <!-- Featured Album -->
+                <div class="max-w-4xl mx-auto mb-16">
+                    <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <!-- Album cover art showing rural landscape with modern elements -->
+                                <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" alt="Album cover" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h2 class="text-3xl font-serif mb-4 text-country-brown-dark">Country Roads & City Beats</h2>
+                                <p class="text-gray-600 mb-6" data-mock="true">Latest album featuring 12 tracks that blend traditional country storytelling with modern rap rhythms.</p>
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer" data-mock="true">
+                                        <span>1. Dirt Road Dreams</span>
+                                        <i class="fas fa-play text-country-orange"></i>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer" data-mock="true">
+                                        <span>2. City Lights, Country Nights</span>
+                                        <i class="fas fa-play text-country-orange"></i>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-country-cream rounded hover:bg-country-tan transition-colors cursor-pointer" data-mock="true">
+                                        <span>3. Backwood Hustle</span>
+                                        <i class="fas fa-play text-country-orange"></i>
+                                    </div>
+                                </div>
+                                <button class="bg-country-orange hover:bg-country-orange-light text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                    <i class="fab fa-spotify mr-2"></i>Listen on Spotify
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music Player -->
+                <div class="max-w-2xl mx-auto mb-16">
+                    <div class="bg-country-brown rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-serif mb-4 text-center">Now Playing</h3>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <!-- A close-up of vintage recording equipment -->
+                            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Track cover" class="w-16 h-16 rounded object-cover">
+                            <div class="flex-1">
+                                <h4 class="font-semibold" data-mock="true">Dirt Road Dreams</h4>
+                                <p class="text-country-tan" data-mock="true">Jake Rivers</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-center space-x-6">
+                                <button class="text-2xl hover:text-country-orange-light transition-colors">
+                                    <i class="fas fa-backward"></i>
+                                </button>
+                                <button class="bg-country-orange hover:bg-country-orange-light w-12 h-12 rounded-full flex items-center justify-center text-xl transition-colors">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="text-2xl hover:text-country-orange-light transition-colors">
+                                    <i class="fas fa-forward"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-country-tan">1:23</span>
+                                <div class="flex-1 bg-country-brown-dark rounded-full h-2">
+                                    <div class="bg-country-orange h-full rounded-full w-1/3"></div>
+                                </div>
+                                <span class="text-sm text-country-tan">3:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discography -->
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-serif text-center mb-8 text-country-brown-dark">Discography</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- @MAP: albums.map(album => ( -->
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A vintage guitar against a wooden background -->
+                            <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Album cover" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Backroads & Beats</h3>
+                                <p class="text-gray-600 mb-4">2023 • 10 tracks</p>
+                                <button class="text-country-orange hover:text-country-brown font-semibold">Listen Now →</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A microphone on stage with warm lighting -->
+                            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Album cover" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Southern Stories</h3>
+                                <p class="text-gray-600 mb-4">2022 • 8 tracks</p>
+                                <button class="text-country-orange hover:text-country-brown font-semibold">Listen Now →</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A country landscape with a dirt road -->
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Album cover" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">First Mile</h3>
+                                <p class="text-gray-600 mb-4">2021 • 6 tracks</p>
+                                <button class="text-country-orange hover:text-country-brown font-semibold">Listen Now →</button>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: MusicPage -->
+
+    <!-- @COMPONENT: VideosPage -->
+    <main id="videos" class="page-section">
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Videos</h1>
+                
+                <!-- Featured Video -->
+                <div class="max-w-4xl mx-auto mb-16">
+                    <div class="bg-black rounded-lg overflow-hidden shadow-xl">
+                        <div class="relative aspect-video">
+                            <!-- A country music concert venue with stage lighting -->
+                            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=675" alt="Featured music video" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                                <button class="bg-country-orange hover:bg-country-orange-light w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl transition-colors">
+                                    <i class="fas fa-play ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-country-brown text-white">
+                            <h2 class="text-2xl font-serif mb-2">Dirt Road Dreams (Official Music Video)</h2>
+                            <p class="text-country-tan" data-mock="true">The official music video for Jake's latest hit single, filmed on location at his family farm in Tennessee.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Grid -->
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-serif text-center mb-8 text-country-brown-dark">Music Videos & Performances</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- @MAP: videos.map(video => ( -->
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- A guitar performance in an intimate venue -->
+                                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Music video thumbnail" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">City Lights, Country Nights</h3>
+                                <p class="text-gray-600 text-sm">Music Video • 3.2M views</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- A live concert performance with crowd -->
+                                <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Live performance" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Live at Red Rocks</h3>
+                                <p class="text-gray-600 text-sm">Live Performance • 1.8M views</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- A recording studio session with instruments -->
+                                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Behind the scenes" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Behind the Scenes: Studio Sessions</h3>
+                                <p class="text-gray-600 text-sm">Documentary • 892K views</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- An acoustic guitar performance in natural setting -->
+                                <img src="https://pixabay.com/get/g5c982ee40bde3a9d66266d5acfe92327fb53922ffdc9d49bbb018e3696669ed0e7739bba98201b9c7d78781ff9d0ce3820856f663d7440181c63d19884d70fcc_1280.jpg" alt="Acoustic session" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Backwood Hustle (Acoustic)</h3>
+                                <p class="text-gray-600 text-sm">Acoustic Version • 1.4M views</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- A country festival stage with large crowd -->
+                                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Festival performance" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Stagecoach Festival 2023</h3>
+                                <p class="text-gray-600 text-sm">Festival Set • 2.1M views</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="relative aspect-video">
+                                <!-- A lyric video concept with country imagery -->
+                                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Lyric video" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <button class="bg-country-orange w-12 h-12 rounded-full flex items-center justify-center text-white">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-serif text-lg mb-1 text-country-brown-dark">Small Town Big Dreams (Lyric Video)</h3>
+                                <p class="text-gray-600 text-sm">Lyric Video • 756K views</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: VideosPage -->
+
+    <!-- @COMPONENT: TourPage -->
+    <main id="tour" class="page-section">
+        <section class="py-16 bg-gradient-to-b from-country-cream to-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Tour Dates</h1>
+                
+                <!-- Tour Hero -->
+                <div class="max-w-4xl mx-auto mb-16 text-center">
+                    <div class="bg-country-brown rounded-lg p-8 text-white mb-8">
+                        <h2 class="text-3xl font-serif mb-4">Summer 2024 Tour</h2>
+                        <p class="text-country-tan text-lg mb-6" data-mock="true">Join Jake Rivers on his biggest tour yet! 25 cities across America featuring new songs from "Country Roads & City Beats"</p>
+                        <button class="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                            Get VIP Packages
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tour Dates -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="space-y-4">
+                        <!-- @MAP: tourDates.map(date => ( -->
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-country-orange">MAR</div>
+                                            <div class="text-3xl font-serif text-country-brown-dark">15</div>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-serif text-country-brown-dark">Nashville, TN</h3>
+                                            <p class="text-gray-600">Grand Ole Opry</p>
+                                            <p class="text-sm text-gray-500">8:00 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        Buy Tickets
+                                    </button>
+                                    <button class="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-country-orange">MAR</div>
+                                            <div class="text-3xl font-serif text-country-brown-dark">22</div>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-serif text-country-brown-dark">Austin, TX</h3>
+                                            <p class="text-gray-600">Moody Theater</p>
+                                            <p class="text-sm text-gray-500">8:30 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        Buy Tickets
+                                    </button>
+                                    <button class="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-country-orange">APR</div>
+                                            <div class="text-3xl font-serif text-country-brown-dark">05</div>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-serif text-country-brown-dark">Atlanta, GA</h3>
+                                            <p class="text-gray-600">The Tabernacle</p>
+                                            <p class="text-sm text-gray-500">7:30 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="bg-gray-400 text-white px-6 py-2 rounded font-semibold cursor-not-allowed">
+                                        Sold Out
+                                    </button>
+                                    <button class="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-country-orange">APR</div>
+                                            <div class="text-3xl font-serif text-country-brown-dark">18</div>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-serif text-country-brown-dark">Denver, CO</h3>
+                                            <p class="text-gray-600">Red Rocks Amphitheatre</p>
+                                            <p class="text-sm text-gray-500">8:00 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        Buy Tickets
+                                    </button>
+                                    <button class="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                                <div class="mb-4 md:mb-0">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-country-orange">MAY</div>
+                                            <div class="text-3xl font-serif text-country-brown-dark">03</div>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-serif text-country-brown-dark">Los Angeles, CA</h3>
+                                            <p class="text-gray-600">Hollywood Bowl</p>
+                                            <p class="text-sm text-gray-500">8:30 PM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        Buy Tickets
+                                    </button>
+                                    <button class="border-2 border-country-brown text-country-brown hover:bg-country-brown hover:text-white px-6 py-2 rounded font-semibold transition-colors">
+                                        VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+                    </div>
+
+                    <!-- View All Tours -->
+                    <div class="text-center mt-12">
+                        <button class="bg-country-brown hover:bg-country-brown-dark text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                            View All Tour Dates
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: TourPage -->
+
+    <!-- @COMPONENT: MerchPage -->
+    <main id="merch" class="page-section">
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Official Merchandise</h1>
+                
+                <!-- Featured Product -->
+                <div class="max-w-4xl mx-auto mb-16">
+                    <div class="bg-country-cream rounded-lg overflow-hidden shadow-xl">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <!-- A country-style t-shirt design mockup -->
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" alt="Featured merchandise" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h2 class="text-3xl font-serif mb-4 text-country-brown-dark">Limited Edition Tour T-Shirt</h2>
+                                <p class="text-gray-600 mb-6" data-mock="true">Official 2024 Summer Tour merchandise featuring exclusive vintage-inspired design. Made from premium cotton blend.</p>
+                                <div class="mb-6">
+                                    <div class="flex items-center space-x-4 mb-4">
+                                        <span class="text-2xl font-bold text-country-orange">$29.99</span>
+                                        <span class="text-lg text-gray-500 line-through">$39.99</span>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Size:</label>
+                                            <select class="w-full p-2 border border-gray-300 rounded">
+                                                <option>Select Size</option>
+                                                <option>Small</option>
+                                                <option>Medium</option>
+                                                <option>Large</option>
+                                                <option>X-Large</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Color:</label>
+                                            <div class="flex space-x-2">
+                                                <button class="w-8 h-8 bg-black rounded border-2 border-gray-300"></button>
+                                                <button class="w-8 h-8 bg-country-brown rounded border-2 border-gray-300"></button>
+                                                <button class="w-8 h-8 bg-country-orange rounded border-2 border-gray-300"></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="bg-country-orange hover:bg-country-orange-light text-white px-8 py-3 rounded-lg font-semibold transition-colors w-full">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- @MAP: products.map(product => ( -->
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A vintage-style baseball cap with country branding -->
+                            <img src="https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Baseball cap" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Vintage Baseball Cap</h3>
+                                <p class="text-gray-600 mb-4">Embroidered logo cap</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$24.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A coffee mug with rustic design elements -->
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Coffee mug" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Country Roads Coffee Mug</h3>
+                                <p class="text-gray-600 mb-4">Ceramic mug with album art</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$16.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A hoodie with country-style design -->
+                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Hoodie" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Comfort Hoodie</h3>
+                                <p class="text-gray-600 mb-4">Premium cotton blend hoodie</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$49.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A vinyl record with country album cover -->
+                            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Vinyl record" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Vinyl Record - Backroads & Beats</h3>
+                                <p class="text-gray-600 mb-4">Limited edition colored vinyl</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$34.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A guitar pick set with country branding -->
+                            <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Guitar picks" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Signature Guitar Pick Set</h3>
+                                <p class="text-gray-600 mb-4">Set of 6 custom guitar picks</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$12.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow" data-mock="true">
+                            <!-- A country-style bandana with logo -->
+                            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" alt="Bandana" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-serif mb-2 text-country-brown-dark">Country Bandana</h3>
+                                <p class="text-gray-600 mb-4">100% cotton bandana</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-country-orange">$9.99</span>
+                                    <button class="bg-country-brown hover:bg-country-brown-dark text-white px-4 py-2 rounded font-semibold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: MerchPage -->
+
+    <!-- @COMPONENT: BlogPage -->
+    <main id="blog" class="page-section">
+        <section class="py-16 bg-gradient-to-b from-country-cream to-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Fan Messages</h1>
+                
+                <!-- Write Message Form -->
+                <div class="max-w-2xl mx-auto mb-16">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-2xl font-serif mb-6 text-country-brown-dark text-center">Write a Message to Jake</h2>
+                        <form class="space-y-6" data-event="submit:handleMessageSubmit">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Your Name</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Enter your name" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Your City</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Where are you from?" data-mock="true">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Your Message</label>
+                                <textarea rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Share your thoughts, memories, or just say hello!" data-mock="true"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-country-orange hover:bg-country-orange-light text-white py-3 rounded-lg font-semibold transition-colors">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Fan Messages -->
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-serif text-center mb-8 text-country-brown-dark">Messages from Fans</h2>
+                    <div class="space-y-6">
+                        <!-- @MAP: fanMessages.map(message => ( -->
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-country-orange text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg">
+                                    S
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h3 class="font-semibold text-country-brown-dark">Sarah M.</h3>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">Austin, TX</span>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">2 days ago</span>
+                                    </div>
+                                    <p class="text-gray-700 leading-relaxed">Jake, your music has been the soundtrack to my life for the past year. "Dirt Road Dreams" came on during one of the hardest times in my life, and it reminded me that sometimes you have to go back to your roots to find your way forward. Thank you for keeping country music real and honest. Can't wait to see you in Austin!</p>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-heart mr-1"></i>Like (24)
+                                        </button>
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-reply mr-1"></i>Reply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-country-brown text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg">
+                                    M
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h3 class="font-semibold text-country-brown-dark">Mike Johnson</h3>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">Nashville, TN</span>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">5 days ago</span>
+                                    </div>
+                                    <p class="text-gray-700 leading-relaxed">Saw you at the Opry last month and WOW! The energy you bring to the stage is incredible. You had the whole crowd singing along to every word. My wife and I have been fans since your first album, and it's amazing to see how far you've come while staying true to your country roots. Keep doing what you're doing, man!</p>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-heart mr-1"></i>Like (41)
+                                        </button>
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-reply mr-1"></i>Reply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow" data-mock="true">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-country-orange-light text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg">
+                                    A
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h3 class="font-semibold text-country-brown-dark">Ashley Rodriguez</h3>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">Denver, CO</span>
+                                        <span class="text-gray-500">•</span>
+                                        <span class="text-gray-500 text-sm">1 week ago</span>
+                                    </div>
+                                    <p class="text-gray-700 leading-relaxed">Just wanted to say thank you for representing country music in such a fresh way. As a young country fan, sometimes I feel like the genre is stuck in the past, but artists like you are showing that country can evolve while keeping its heart. "City Lights, Country Nights" is my anthem! 🎵</p>
+                                    <div class="mt-4 flex items-center space-x-4">
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-heart mr-1"></i>Like (18)
+                                        </button>
+                                        <button class="text-country-orange hover:text-country-brown text-sm font-semibold">
+                                            <i class="fas fa-reply mr-1"></i>Reply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-12">
+                        <button class="bg-country-brown hover:bg-country-brown-dark text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                            Load More Messages
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: BlogPage -->
+
+    <!-- @COMPONENT: BookingPage -->
+    <main id="booking" class="page-section">
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h1 class="text-5xl font-serif text-center mb-12 text-country-brown-dark">Book Jake Rivers</h1>
+                
+                <!-- Booking Hero -->
+                <div class="max-w-4xl mx-auto mb-16">
+                    <div class="bg-country-brown rounded-lg overflow-hidden shadow-xl">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <!-- A professional concert stage setup -->
+                                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Concert stage" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8 text-white">
+                                <h2 class="text-3xl font-serif mb-6">Professional Entertainment</h2>
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-country-orange mr-3"></i>
+                                        <span>Festivals & Concert Venues</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-country-orange mr-3"></i>
+                                        <span>Corporate Events & Private Parties</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-country-orange mr-3"></i>
+                                        <span>Weddings & Special Occasions</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-country-orange mr-3"></i>
+                                        <span>Full Production Available</span>
+                                    </div>
+                                </div>
+                                <p class="text-country-tan" data-mock="true">
+                                    Available for bookings nationwide. Professional sound and lighting equipment included. Contact us for custom performance packages.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-country-cream rounded-lg shadow-lg p-8">
+                        <h2 class="text-3xl font-serif text-center mb-8 text-country-brown-dark">Request a Quote</h2>
+                        <form class="space-y-6" data-event="submit:handleBookingSubmit">
+                            <!-- Contact Information -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Contact Name *</label>
+                                    <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Your full name" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Organization</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Company or organization" data-mock="true">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Email Address *</label>
+                                    <input type="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="your@email.com" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Phone Number *</label>
+                                    <input type="tel" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="(555) 123-4567" data-mock="true">
+                                </div>
+                            </div>
+
+                            <!-- Event Details -->
+                            <div class="border-t border-gray-300 pt-6">
+                                <h3 class="text-xl font-serif mb-4 text-country-brown-dark">Event Details</h3>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Event Type *</label>
+                                        <select required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                                            <option value="">Select event type</option>
+                                            <option value="festival">Music Festival</option>
+                                            <option value="concert">Concert</option>
+                                            <option value="corporate">Corporate Event</option>
+                                            <option value="wedding">Wedding</option>
+                                            <option value="private">Private Party</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Expected Attendance</label>
+                                        <input type="number" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Number of guests" data-mock="true">
+                                    </div>
+                                </div>
+
+                                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Event Date *</label>
+                                        <input type="date" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Start Time</label>
+                                        <input type="time" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Performance Duration</label>
+                                        <select class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                                            <option value="">Select duration</option>
+                                            <option value="30min">30 minutes</option>
+                                            <option value="45min">45 minutes</option>
+                                            <option value="1hour">1 hour</option>
+                                            <option value="90min">90 minutes</option>
+                                            <option value="2hours">2 hours</option>
+                                            <option value="custom">Custom</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Event Location *</label>
+                                    <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Venue name, city, state" data-mock="true">
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="border-t border-gray-300 pt-6">
+                                <h3 class="text-xl font-serif mb-4 text-country-brown-dark">Additional Information</h3>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Budget Range</label>
+                                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" data-mock="true">
+                                        <option value="">Select budget range</option>
+                                        <option value="under10k">Under $10,000</option>
+                                        <option value="10k-25k">$10,000 - $25,000</option>
+                                        <option value="25k-50k">$25,000 - $50,000</option>
+                                        <option value="50k-100k">$50,000 - $100,000</option>
+                                        <option value="over100k">Over $100,000</option>
+                                        <option value="discuss">Prefer to discuss</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-6">
+                                    <label class="block text-sm font-semibold mb-2 text-country-brown-dark">Special Requests & Details</label>
+                                    <textarea rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-country-orange" placeholder="Tell us about your event, any special requirements, technical needs, or specific songs you'd like to hear..." data-mock="true"></textarea>
+                                </div>
+
+                                <div class="flex items-center mb-6">
+                                    <input type="checkbox" id="agree" class="text-country-orange mr-3" required>
+                                    <label for="agree" class="text-sm text-gray-700">I agree to the terms and conditions and privacy policy *</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-country-orange hover:bg-country-orange-light text-white py-4 rounded-lg font-semibold text-lg transition-colors">
+                                <i class="fas fa-paper-plane mr-2"></i>Submit Booking Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="mt-12 text-center">
+                        <h3 class="text-2xl font-serif mb-6 text-country-brown-dark">Other Ways to Reach Us</h3>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div>
+                                <div class="bg-country-orange text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-phone text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">Phone</h4>
+                                <p class="text-gray-600" data-mock="true">(615) 555-0123</p>
+                            </div>
+                            <div>
+                                <div class="bg-country-brown text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-envelope text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">Email</h4>
+                                <p class="text-gray-600" data-mock="true">booking@jakerivers.com</p>
+                            </div>
+                            <div>
+                                <div class="bg-country-orange-light text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-user-tie text-2xl"></i>
+                                </div>
+                                <h4 class="font-serif text-lg mb-2 text-country-brown-dark">Management</h4>
+                                <p class="text-gray-600" data-mock="true">Nashville Talent Group</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- @END_COMPONENT: BookingPage -->
+
+    <!-- Footer -->
+    <footer class="bg-country-brown-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-guitar text-country-orange-light text-2xl"></i>
+                        <h3 class="text-2xl font-serif font-bold">Jake Rivers</h3>
+                    </div>
+                    <p class="text-country-tan mb-4" data-mock="true">Country rap artist bringing authentic stories from the heartland with modern beats.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="music">Music</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="tour">Tour Dates</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="merch">Merchandise</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="blog">Fan Messages</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors nav-link" data-page="booking">Booking</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="text-country-tan hover:text-country-orange-light transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif font-semibold mb-4">Latest Release</h4>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <!-- A small album cover thumbnail -->
+                        <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Latest album" class="w-12 h-12 rounded object-cover">
+                        <div>
+                            <h5 class="font-semibold" data-mock="true">Country Roads & City Beats</h5>
+                            <p class="text-country-tan text-sm" data-mock="true">Available Now</p>
+                        </div>
+                    </div>
+                    <button class="bg-country-orange hover:bg-country-orange-light text-white px-4 py-2 rounded font-semibold transition-colors text-sm">
+                        <i class="fas fa-play mr-2"></i>Listen Now
+                    </button>
+                </div>
+            </div>
+            
+            <div class="border-t border-country-brown pt-8 text-center">
+                <p class="text-country-tan" data-mock="true">&copy; 2024 Jake Rivers. All rights reserved. | Website by Nashville Digital</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Page navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageElements = document.querySelectorAll('.page-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pageElements.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    const targetElement = document.getElementById(targetPage);
+                    if (targetElement) {
+                        targetElement.classList.add('active');
+                    }
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('text-country-orange-light');
+                    });
+                    this.classList.add('text-country-orange-light');
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+
+            // TODO: Implement form submission handlers
+            // TODO: Implement music player functionality
+            // TODO: Implement newsletter signup
+            // TODO: Implement shopping cart functionality
+            // TODO: Implement video player integration
+            // TODO: Implement social media integration
+            // TODO: Add loading states for async operations
+            // TODO: Implement error handling for forms
+            // TODO: Add form validation
+            // TODO: Implement API calls for dynamic content
+        })();
+    </script>
+</body>
+</html>
